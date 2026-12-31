@@ -1,0 +1,98 @@
+{
+ "base": "outformer",
+ "n_probe": 24,
+ "seeds": "70,000,000 + 1000 n + i",
+ "residual": "share of outliers below q95 of held-out normal scores",
+ "priors": {
+  "structure_scm": {
+   "tables": 24,
+   "residual": 0.04833333333333334,
+   "auroc": 0.9859658333333333
+  },
+  "measure_scm": {
+   "tables": 24,
+   "residual": 0.05125,
+   "auroc": 0.9845816666666667
+  },
+  "prob_copula": {
+   "tables": 24,
+   "residual": 0.21708333333333332,
+   "auroc": 0.9288091666666666
+  },
+  "dep_copula": {
+   "tables": 24,
+   "residual": 0.08833333333333333,
+   "auroc": 0.9756966666666665
+  },
+  "gmm": {
+   "tables": 24,
+   "residual": 0.10166666666666668,
+   "auroc": 0.9862941666666667
+  },
+  "synth_group": {
+   "tables": 24,
+   "residual": 0.005833333333333333,
+   "auroc": 0.9988283333333333
+  },
+  "synth_mode": {
+   "tables": 24,
+   "residual": 0.8666666666666666,
+   "auroc": 0.7034174999999999
+  },
+  "synth_twohop": {
+   "tables": 24,
+   "residual": 0.8733333333333334,
+   "auroc": 0.7994349999999999
+  },
+  "dens_mix": {
+   "tables": 24,
+   "residual": 0.38291666666666674,
+   "auroc": 0.9479933333333334
+  },
+  "dens_local": {
+   "tables": 24,
+   "residual": 0.285,
+   "auroc": 0.92139
+  },
+  "dens_rel": {
+   "tables": 24,
+   "residual": 0.11541666666666667,
+   "auroc": 0.961945
+  },
+  "dens_diffuse": {
+   "tables": 24,
+   "residual": 0.29333333333333333,
+   "auroc": 0.9647249999999999
+  },
+  "dens_wgrad_r0": {
+   "tables": 24,
+   "residual": 0.7366666666666667,
+   "auroc": 0.84688
+  },
+  "dens_wgrad_r1": {
+   "tables": 24,
+   "residual": 0.59375,
+   "auroc": 0.8791366666666667
+  },
+  "dens_wgrad_r2": {
+   "tables": 24,
+   "residual": 0.41041666666666665,
+   "auroc": 0.9239675000000002
+  },
+  "dens_wclust_r0": {
+   "tables": 24,
+   "residual": 0.68,
+   "auroc": 0.8567450000000001
+  },
+  "dens_wclust_r1": {
+   "tables": 24,
+   "residual": 0.5979166666666668,
+   "auroc": 0.8579175000000001
+  },
+  "dens_wclust_r2": {
+   "tables": 24,
+   "residual": 0.59,
+   "auroc": 0.8568375
+  }
+ }
+}

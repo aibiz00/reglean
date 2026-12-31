@@ -1,0 +1,40 @@
+{
+ "budget": 1080,
+ "rule": "hand-chosen mix (source counts of an earlier hand-tuned stage 2/synth); wgrad / wclust (r log-uniform 0.2-2) split equally over the recipe's three log bins r0-r2",
+ "weights": {
+  "structure_scm": 0.044444444444444446,
+  "measure_scm": 0.044444444444444446,
+  "prob_copula": 0.044444444444444446,
+  "dep_copula": 0.044444444444444446,
+  "gmm": 0.044444444444444446,
+  "synth_group": 0.044444444444444446,
+  "dens_mix": 0.044444444444444446,
+  "dens_local": 0.044444444444444446,
+  "dens_rel": 0.044444444444444446,
+  "dens_diffuse": 0.044444444444444446,
+  "dens_wgrad_r0": 0.1111111111111111,
+  "dens_wgrad_r1": 0.1111111111111111,
+  "dens_wgrad_r2": 0.1111111111111111,
+  "dens_wclust_r0": 0.07407407407407407,
+  "dens_wclust_r1": 0.07407407407407407,
+  "dens_wclust_r2": 0.07407407407407407
+ },
+ "tables": {
+  "structure_scm": 48,
+  "measure_scm": 48,
+  "prob_copula": 48,
+  "dep_copula": 48,
+  "gmm": 48,
+  "synth_group": 48,
+  "dens_mix": 48,
+  "dens_local": 48,
+  "dens_rel": 48,
+  "dens_diffuse": 48,
+  "dens_wgrad_r0": 120,
+  "dens_wgrad_r1": 120,
+  "dens_wgrad_r2": 120,
+  "dens_wclust_r0": 80,
+  "dens_wclust_r1": 80,
+  "dens_wclust_r2": 80
+ }
+}

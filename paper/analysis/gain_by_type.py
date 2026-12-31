@@ -1,0 +1,166 @@
+"""Table 10 and Appendix D.3: how much of the head's gain on the public benchmarks goes with local outliers
+and how much with a generic kNN-distance signal? Re-analysis of existing outputs only (no new runs).
+
+Inputs (all existing):
+  per-unit AUROC   runs/bench + results via bench.leaderboard.load (bench seeds 0-4):
+                   ReGlean = reglean, encoder alone = reglean-encoder,
+                   untrained union = reglean-encoder+knn ("union with kNN" of Table 8: frozen encoder and kNN k = 5, each calibrated
+                   on held-out normal rows, max), kNN / LOF / IForest stand-alone
+  outlier types    runs/exp/types_public/rows.csv (LOF typing of Section 2, paper/analysis/types_public.py: seed-0 split, train
+                   normals as reference, global = mean 10-NN distance > test normals' 99% quantile, local = not global and
+                   LOF > 99% quantile); KDE typing runs/exp/hc1/rows.csv (no kNN / LOF in the rule)
+  per-type recall  types_public rows (kNN, LOF, local head alone) and runs/exp/types_backbone/rows.csv (encoder alone, same typing);
+                   detection at the test normals' 95% quantile, seed 0
+Units as in Table 2: ADBench datasets (57; type counts summed over the dataset's files), OddBench / OvRBench per file.
+
+    PYTHONPATH=. CUDA_VISIBLE_DEVICES= python paper/analysis/gain_by_type.py   -> paper/analysis/reports/gain_by_type.md
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import rankdata, spearmanr
+
+from bench.leaderboard import boot, load, units
+
+ROOT = Path(__file__).resolve().parents[2]
+B3 = ("adbench", "oddbench", "ovrbench")
+G, E, U = "reglean", "reglean-encoder", "reglean-encoder+knn"
+TYPES = ("global", "local", "neither")
+
+
+def fb(d):
+    m, lo, hi, w, n = boot(d)
+    s = f"{m:+.4f} [{lo:+.4f}, {hi:+.4f}]"
+    return f"**{s}**" if lo > 0 or hi < 0 else s
+
+
+def rho_ci(x, y, n=2000):
+    rng = np.random.default_rng(0)
+    bs = [spearmanr(x[k], y[k]).statistic for k in rng.integers(len(x), size=(n, len(x)))]
+    return f"{spearmanr(x, y).statistic:+.3f} [{np.nanpercentile(bs, 2.5):+.3f}, {np.nanpercentile(bs, 97.5):+.3f}]"
+
+
+def partial_rho(x, y, z):
+    """Spearman of x and y after removing the rank-linear part of z from both."""
+    rx, ry, rz = (rankdata(v) for v in (x, y, z))
+    res = lambda a: a - np.polyval(np.polyfit(rz, a, 1), rz)
+    return np.corrcoef(res(rx), res(ry))[0, 1]
+
+
+def partial_ci(x, y, z, n=2000):
+    rng = np.random.default_rng(0)
+    bs = [partial_rho(x[k], y[k], z[k]) for k in rng.integers(len(x), size=(n, len(x)))]
+    return f"{partial_rho(x, y, z):+.3f} [{np.nanpercentile(bs, 2.5):+.3f}, {np.nanpercentile(bs, 97.5):+.3f}]"
+
+
+def frame():
+    """one row for each of the 1,502 datasets: AUROCs, type counts (LOF and KDE typing)."""
+    R = load([ROOT / "results", ROOT / "runs" / "bench"])
+    T = pd.read_csv(ROOT / "runs" / "exp" / "types_public" / "rows.csv").drop_duplicates(["bench", "file"])
+    K = pd.read_csv(ROOT / "runs" / "exp" / "hc1" / "rows.csv").drop_duplicates(["bench", "file"])
+    parts = []
+    for b in B3:
+        A = pd.DataFrame({k: units(R[b][m], b) for k, m in
+                          (("G", G), ("E", E), ("U", U), ("knn", "knn"), ("lof", "lof"), ("iforest", "iforest"))})
+        t = T[T.bench == b].set_index("file")[["n_an", "n_global", "n_local", "n_neither"]]
+        k = K[K.bench == b].set_index("file")[["n", "local_kde"]]
+        t = t.join(k)
+        if b == "adbench":                                   # files -> datasets, counts summed
+            f2d = R[b][E].drop_duplicates("file").set_index("file").dataset
+            t = t.groupby(f2d.reindex(t.index).values).sum()
+        D = A.join(t, how="inner")
+        D["bench"] = b
+        parts.append(D.set_axis([f"{b}:{i}" for i in D.index]))
+    D = pd.concat(parts)
+    D = D[D.n_an > 0]
+    D["gain"], D["ugain"], D["gu"] = D.G - D.E, D.U - D.E, D.G - D.U
+    D["loc"], D["glob"] = D.n_local / D.n_an, D.n_global / D.n_an
+    D["loc_kde"] = D.local_kde / D.n
+    D["mk"], D["ml"], D["mi"] = D.knn - D.E, D.lof - D.E, D.iforest - D.E
+    D["lbin"] = pd.cut(D["loc"], [-1, 0, 0.05, 1.1], labels=["0", "(0, 5%]", "> 5%"])
+    D["kbin"] = pd.cut(D.mk, [-9, 0, 0.02, 9], labels=["≤ 0", "(0, 0.02]", "> 0.02"])
+    return D
+
+
+def strat(D, col, label):
+    tot = D.gain.sum()
+    out = [f"| {label} | units | head gain (ReGlean − encoder) | union gain (encoder∪kNN − encoder) | ReGlean − union | share of total head gain |",
+           "|---|---:|---|---|---|---:|"]
+    for k, d in D.groupby(col, observed=True):
+        out.append(f"| {k} | {len(d)} | {fb(d.gain)} | {fb(d.ugain)} | {fb(d.gu)} | {d.gain.sum() / tot:.0%} |")
+    out.append(f"| all | {len(D)} | {fb(D.gain)} | {fb(D.ugain)} | {fb(D.gu)} | 100% |")
+    return out
+
+
+def main():
+    D = frame()
+    assert len(D) == 1502, len(D)
+    out = ["# The head's public-benchmark gain by outlier type and by kNN margin", "",
+           "Generated by `PYTHONPATH=. python paper/analysis/gain_by_type.py` (CPU, existing outputs only). Units as in Table 2 "
+           "(ADBench 57 datasets, OddBench 690 / OvRBench 755 files; 1,502 pooled). AUROC = mean over bench seeds 0–4 "
+           "(ReGlean stage-2 seed 0, encoder alone, union: all five seeds exist). Union = D.1 'union with kNN' "
+           "(`reglean-encoder+knn`: frozen encoder and kNN k = 5, each calibrated on held-out normals, max). Local share = local "
+           "outliers / all outliers of the unit, LOF typing of Section 2 on the seed-0 split (`types_public.py`; ADBench counts "
+           "summed over the dataset's files). kNN margin = kNN (k = 5, stand-alone) − encoder alone. Intervals: unit bootstrap "
+           "95% (`bench.leaderboard.boot`, 5,000); bold = excludes 0. 'Share of total head gain' = sum of the unit gains in "
+           "the stratum / sum over all units.", ""]
+
+    out += ["## 1. Stratified gains (1,502 units pooled)", "", "### By local-outlier share", ""] + strat(D, "lbin", "local share")
+    out += ["", "### By local-share tertile", ""]
+    D["lter"] = pd.qcut(D["loc"].rank(method="first"), 3, labels=["low", "middle", "high"])
+    lt = D.groupby("lter", observed=True)["loc"].agg(["min", "max"])
+    out += strat(D, "lter", "local-share tertile")
+    out += ["", "Tertile ranges of local share: " + "; ".join(f"{k} {r['min']:.1%}–{r['max']:.1%}" for k, r in lt.iterrows()) + ".",
+            "", "### By kNN − encoder margin", ""] + strat(D, "kbin", "kNN − encoder")
+    out += ["", "### Cross-table: local share × kNN margin (head gain; units; share of total head gain)", "",
+            "| local share \\ kNN − encoder | " + " | ".join(D.kbin.cat.categories) + " |", "|---|---|---|---|"]
+    tot = D.gain.sum()
+    for lb, d in D.groupby("lbin", observed=True):
+        cells = []
+        for kb in D.kbin.cat.categories:
+            c = d[d.kbin == kb]
+            cells.append("–" if not len(c) else f"{c.gain.mean():+.4f} (n = {len(c)}; {c.gain.sum() / tot:.0%})")
+        out.append(f"| {lb} | " + " | ".join(cells) + " |")
+
+    out += ["", "### Per benchmark: by local share", ""]
+    for b in B3:
+        out += [f"**{b}**", ""] + strat(D[D.bench == b], "lbin", "local share") + [""]
+    out += ["### Per benchmark: by kNN − encoder margin", ""]
+    for b in B3:
+        out += [f"**{b}**", ""] + strat(D[D.bench == b], "kbin", "kNN − encoder") + [""]
+
+    out += ["## 2. Spearman ρ of the head's gain (per unit, bootstrap 95%)", "",
+            "| benchmark | units | ρ(local share, gain) | ρ(local share, gain \\| kNN margin) | ρ(KDE local share, gain) | ρ(kNN − enc, gain) | ρ(kNN − enc, gain \\| local share) | ρ(LOF − enc, gain) | ρ(IForest − enc, gain) (control) |",
+            "|---|---:|---|---|---|---|---|---|---|"]
+    for b, d in [*((b, D[D.bench == b]) for b in B3), ("all 1,502", D)]:
+        x, y, mk = d["loc"].values, d.gain.values, d.mk.values
+        out.append(f"| {b} | {len(d)} | {rho_ci(x, y)} | {partial_ci(x, y, mk)} | {rho_ci(d.loc_kde.values, y)} | {rho_ci(mk, y)} | "
+                   f"{partial_ci(mk, y, x)} | {rho_ci(d.ml.values, y)} | {rho_ci(d.mi.values, y)} |")
+    out += ["", "The ADBench row is per dataset (57); per file (121) its local-share ρ is +0.283.",
+            "", "Reading: both margins and the gain share the −encoder term, so encoder noise alone produces a positive ρ; the "
+            "IForest column bounds that artefact. The local share is computed with kNN distance and LOF (LOF typing), "
+            "so it is not independent of the margins; the KDE column uses a typing with no kNN distance or LOF in the rule.", ""]
+
+    out += ["## 3. Gain restricted to outliers of each type", "",
+            "**Not computable from existing outputs.** No per-row scores of ReGlean or the encoder alone on the public "
+            "benchmarks are stored (bench runs keep per-file AUROC / AUPRC only). The typed recall tables hold the encoder "
+            "alone, kNN, LOF and the local head alone (`types_public.py`), but not the full ReGlean "
+            "score. Computing ReGlean's per-type recall needs a CPU inference pass of `reglean` over the seed-0 splits "
+            "(1,566 files); not run here (no new benchmark runs). What exists, pooled "
+            "recall at 5% FPR on the seed-0 split:", "",
+            "| benchmark | type | outliers | encoder alone | kNN | LOF | local head alone |", "|---|---|---:|---:|---:|---:|---:|"]
+    T = pd.read_csv(ROOT / "runs" / "exp" / "types_public" / "rows.csv").drop_duplicates(["bench", "file"])
+    TB = pd.read_csv(ROOT / "runs" / "exp" / "types_backbone" / "rows.csv").drop_duplicates(["bench", "file"])
+    for b in B3:
+        t, tb = T[T.bench == b], TB[TB.bench == b]
+        for tp in TYPES:
+            n = t[f"n_{tp}"].sum()
+            out.append(f"| {b} | {tp} | {n} | {tb[f'reglean-encoder_{tp}'].sum() / n:.3f} | {t[f'knn_{tp}'].sum() / n:.3f} | "
+                       f"{t[f'lof_{tp}'].sum() / n:.3f} | {t[f'local-rel_{tp}'].sum() / n:.3f} |")
+    (ROOT / "paper" / "analysis" / "reports" / "gain_by_type.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()

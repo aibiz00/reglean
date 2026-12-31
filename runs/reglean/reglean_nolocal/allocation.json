@@ -1,0 +1,31 @@
+{
+ "budget": 1080,
+ "floor": 0.01,
+ "by": "residual",
+ "weights": {
+  "structure_scm": 0.03897116134060795,
+  "measure_scm": 0.037753312548713946,
+  "prob_copula": 0.16359768771109381,
+  "dep_copula": 0.09580410496232787,
+  "gmm": 0.0860613146271759,
+  "synth_group": 0.009815861262665627,
+  "synth_mode": 0.22367822811119772,
+  "synth_twohop": 0.024356975837879966,
+  "dens_mix": 0.18064757079760976,
+  "dens_local": 0.009815861262665627,
+  "dens_rel": 0.12949792153806183
+ },
+ "tables": {
+  "structure_scm": 42,
+  "measure_scm": 41,
+  "prob_copula": 177,
+  "dep_copula": 103,
+  "gmm": 93,
+  "synth_group": 11,
+  "synth_mode": 242,
+  "synth_twohop": 26,
+  "dens_mix": 195,
+  "dens_local": 11,
+  "dens_rel": 140
+ }
+}

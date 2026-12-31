@@ -1,0 +1,7 @@
+{
+ "head_seed": 0,
+ "rowgate": false,
+ "epochs": 30,
+ "steps": 1710,
+ "val_auroc": 0.872
+}

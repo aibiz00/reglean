@@ -1,0 +1,81 @@
+% ReGlean overview (TikZ), drawn at \textwidth so that no text is scaled. Libraries: arrows.meta, calc, backgrounds.
+% Colours: rgBlue encoder, rgGreen neighbour evidence, rgOrange combined score, rgInk test row x.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  font=\sffamily\fontsize{8}{9.4}\selectfont, >={Stealth[length=1.7mm]},
+  sm/.style={font=\sffamily\fontsize{7.2}{8.4}\selectfont, align=center},
+  hd/.style={font=\sffamily\bfseries\fontsize{8.4}{10}\selectfont},
+  arr/.style={->, line width=0.8pt, draw=rgInk!75},
+  card/.style={draw=rgInk!30, fill=white, rounded corners=2pt, line width=0.4pt},
+  lane/.style={draw=#1!75, fill=#1!7, rounded corners=4pt, line width=0.7pt}]
+\useasboundingbox (0,-5.12) rectangle (17.75,0.05);
+% ---- lanes
+\draw[lane=rgBlue]  (2.55,0) rectangle (11.15,-1.98);
+\draw[lane=rgGreen] (2.55,-2.13) rectangle (11.15,-4.11);
+\node[hd, text=rgBlue!80!black, anchor=north west]  at (2.65,-0.06) {Frozen encoder: is $x$ unusual for the whole table?};
+\node[hd, text=rgGreen!70!black, anchor=north west] at (2.65,-2.19) {Neighbour score: is $x$ sparse next to its neighbours?};
+\begin{scope}[shift={(10.82,-0.30)}, rgBlue!80!black, line width=0.8pt, line cap=round]
+  \foreach \a in {30,90,...,330} {\draw (0,0) -- (\a:0.17); \draw (\a:0.10) -- ++(\a+50:0.07); \draw (\a:0.10) -- ++(\a-50:0.07);}
+\end{scope}
+% ---- table
+\node[hd, anchor=north] at (1.02,-0.06) {New table};
+\foreach \i in {0,...,8} \foreach \j in {0,...,4} \fill[rgGrey!45] (0.16+\j*0.35,-0.62-\i*0.21) rectangle ++(0.31,-0.165);
+\foreach \j in {0,...,4} \fill[rgInk!85] (0.16+\j*0.35,-3.12) rectangle ++(0.31,-0.165);
+\node[sm, anchor=base] at (1.02,-2.76) {normal rows};
+\node[sm, anchor=north] at (1.02,-3.32) {test row $x$};
+\draw[rgInk!60, line width=0.7pt] (1.99,-0.62) -- ++(0.1,0) -- (2.09,-3.29) -- ++(-0.1,0);
+\draw[arr] (2.09,-1.05) -- (2.55,-1.05); \draw[arr] (2.09,-3.2) -- (2.55,-3.2);
+% ---- three axes: mini tables
+\newcommand{\minitable}[2]{% x offset, y offset of the top left corner
+  \foreach \i in {0,...,4} \foreach \j in {0,...,4} \fill[rgGrey!38] (#1+\j*0.21,#2-\i*0.17) rectangle ++(0.18,-0.135);}
+\foreach \x/\t in {2.85/{same row}, 5.05/{same column}, 7.25/{nearest rows}} \node[sm, anchor=base] at (\x+0.93,-1.76) {\t};
+\foreach \x in {3.26,5.46,7.66} {\minitable{\x}{-0.6}}
+\foreach \j in {0,...,4} \fill[rgBlue!55] (3.26+\j*0.21,-0.6-3*0.17) rectangle ++(0.18,-0.135);
+\foreach \i in {0,...,4} \fill[rgBlue!55] (5.46+2*0.21,-0.6-\i*0.17) rectangle ++(0.18,-0.135);
+\foreach \i in {0,1,3} \foreach \j in {0,...,4} \fill[rgBlue!55] (7.66+\j*0.21,-0.6-\i*0.17) rectangle ++(0.18,-0.135);
+\foreach \x/\i in {3.26/3,5.46/3,7.66/3} \fill[rgInk!85] (\x+2*0.21,-0.6-\i*0.17) rectangle ++(0.18,-0.135);
+\foreach \x in {4.72,6.92} \node[sm, text=rgInk!70] at (\x+0.16,-1.02) {$+$};
+\node[sm, anchor=west, text=rgInk!85] at (8.98,-1.02) {attention along\\3 axes, 3 layers\\0.53M parameters};
+% ---- neighbours
+\coordinate (x) at (4.78,-2.92); \coordinate (r) at (3.92,-3.36);
+\foreach \px/\py in {3.92/-3.36,3.66/-3.22,3.72/-3.52,4.05/-3.10,4.12/-3.58,3.42/-3.38,3.50/-3.66,3.88/-3.74,3.38/-3.08,3.70/-2.98}
+  {\draw[rgInk!18, line width=0.4pt] (x) -- (\px,\py); \fill[rgGrey] (\px,\py) circle (1.4pt);}
+\draw[rgGreen, line width=1.1pt] (x) -- (r); \fill[rgGreen!80!black] (r) circle (1.7pt);
+\draw[rgGreen!80!black, densely dashed, line width=0.7pt] (r) circle (0.30);
+\fill[rgInk] (x) circle (2.1pt); \node[sm, anchor=west] at (4.82,-2.86) {$x$};
+\node[sm, text=rgGreen!60!black, anchor=north west, inner sep=0.5pt] at (4.42,-3.16) {$d_r$};
+\node[sm, text=rgGreen!60!black, anchor=north west, inner sep=0.5pt] at (4.18,-3.50) {$\kappa_r$};
+\node[sm, anchor=west, align=left] at (5.3,-3.28) {10 nearest rows:\\distance $d_r$\\density ratio $d_r/\kappa_r$};
+\draw[arr] (7.65,-3.28) -- (8.02,-3.28);
+\begin{scope}[shift={(8.12,-3.68)}]
+  \draw[rgInk!60, line width=0.5pt] (0,0.78) -- (0,0) -- (0.98,0);
+  \draw[rgGreen, line width=1.3pt] (0.04,0.05) .. controls (0.42,0.08) and (0.40,0.66) .. (0.95,0.70);
+\end{scope}
+\node[sm, anchor=west, text=rgInk!85] at (9.2,-3.28) {monotone head\\74 parameters};
+% ---- calibration
+\node[hd, anchor=north] at (13.02,-0.06) {Calibrate};
+\foreach \y/\c/\m/\z in {-1.42/rgBlue/0.62/{z_g}, -3.92/rgGreen/0.90/{z_l}} {
+  \begin{scope}[shift={(12.12,\y)}]
+    \foreach \h [count=\k from 0] in {0.10,0.30,0.58,0.74,0.52,0.26,0.10} \fill[rgGrey!55] (0.02+\k*0.115,0) rectangle ++(0.1,\h);
+    \draw[rgInk!60, line width=0.5pt] (-0.05,0) -- (1.85,0);
+    \draw[\c, line width=1.4pt] (0.85+\m,0) -- ++(0,0.62);
+    \node[font=\sffamily\fontsize{8.4}{9}\selectfont, text=\c!80!black, anchor=south] at (0.85+\m,0.58) {$\z$};
+  \end{scope}}
+\node[sm] at (12.62,-2.05) {grey: held-out\\normal rows};
+\draw[arr] (11.15,-1.05) -- node[above, sm, inner sep=1.5pt] {$s(x)$} (11.98,-1.05);
+\draw[arr] (11.15,-3.45) -- node[above, sm, inner sep=1.5pt] {$\ell(x)$} (11.98,-3.45);
+% ---- combination
+\node[lane=rgOrange, line width=1.1pt, minimum width=1.55cm, minimum height=0.86cm, align=center, hd, text=rgOrange!70!black] (plus) at (15.30,-2.05) {noisy-OR};
+\node[hd, anchor=north] at (15.30,-0.06) {Combine};
+\draw[arr] (14.08,-1.05) to[out=0,in=90] (plus.north);
+\draw[arr] (14.08,-3.45) to[out=0,in=270] (plus.south);
+\node[sm, anchor=north west, align=left] at (15.52,-2.72) {either score can\\raise the result;\\4 coefficients};
+\node[draw=rgInk!75, fill=white, rounded corners=4pt, line width=0.7pt, minimum width=1.05cm, minimum height=0.86cm, align=center, hd] (S) at (17.15,-2.05) {outlier\\score};
+\draw[arr] (plus) -- (S);
+% ---- training strip
+\begin{scope}[shift={(0,-4.62)}]
+  \node[hd, anchor=west] at (0,-0.12) {Training (once)};
+  \node[card, draw=rgBlue!75, minimum height=0.62cm, anchor=west, sm] (t1) at (2.55,-0.12) {\textbf{Stage 1:} encoder, 11 synthetic generators, 8.8 h};
+  \node[card, draw=rgGreen!85, minimum height=0.62cm, anchor=west, sm] (t2) at (9.65,-0.12) {\textbf{Stage 2:} head, synthetic tables chosen by what the encoder misses, 6 min};
+  \draw[arr] (t1) -- node[above, sm, inner sep=1.2pt, text=rgBlue!80!black] {freeze encoder} (t2);
+\end{scope}
+\end{tikzpicture}%

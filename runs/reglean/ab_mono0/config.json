@@ -1,0 +1,16 @@
+{
+ "variant": {
+  "inputs": "both",
+  "mono": 0,
+  "rank": "learned",
+  "cal": "mad",
+  "comb": "noisyor",
+  "k": 10
+ },
+ "base": "checkpoints/reglean_encoder",
+ "tables": "stage-2 tables of the released head",
+ "head_seed": 0,
+ "epochs": 30,
+ "steps": 1710,
+ "val_auroc": 0.9564
+}

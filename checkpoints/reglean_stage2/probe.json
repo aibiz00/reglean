@@ -1,0 +1,98 @@
+{
+ "base": "checkpoints/reglean_encoder",
+ "n_probe": 24,
+ "seeds": "70,000,000 + 1000 n + i",
+ "residual": "share of outliers below q95 of held-out normal scores",
+ "priors": {
+  "structure_scm": {
+   "tables": 24,
+   "residual": 0.04,
+   "auroc": 0.9894775
+  },
+  "measure_scm": {
+   "tables": 24,
+   "residual": 0.03875,
+   "auroc": 0.9899908333333333
+  },
+  "prob_copula": {
+   "tables": 24,
+   "residual": 0.1679166666666667,
+   "auroc": 0.9510766666666667
+  },
+  "dep_copula": {
+   "tables": 24,
+   "residual": 0.09833333333333333,
+   "auroc": 0.9697708333333334
+  },
+  "gmm": {
+   "tables": 24,
+   "residual": 0.08833333333333333,
+   "auroc": 0.9894175000000001
+  },
+  "synth_group": {
+   "tables": 24,
+   "residual": 0.0008333333333333334,
+   "auroc": 0.9998783333333332
+  },
+  "synth_mode": {
+   "tables": 24,
+   "residual": 0.22958333333333336,
+   "auroc": 0.9798499999999999
+  },
+  "synth_twohop": {
+   "tables": 24,
+   "residual": 0.024999999999999998,
+   "auroc": 0.9981174999999999
+  },
+  "dens_mix": {
+   "tables": 24,
+   "residual": 0.18541666666666667,
+   "auroc": 0.9830200000000001
+  },
+  "dens_local": {
+   "tables": 24,
+   "residual": 0.0004166666666666667,
+   "auroc": 0.9998091666666667
+  },
+  "dens_rel": {
+   "tables": 24,
+   "residual": 0.13291666666666668,
+   "auroc": 0.9793183333333334
+  },
+  "dens_diffuse": {
+   "tables": 24,
+   "residual": 0.35541666666666666,
+   "auroc": 0.96176
+  },
+  "dens_wgrad_r0": {
+   "tables": 24,
+   "residual": 0.6987499999999999,
+   "auroc": 0.8655941666666666
+  },
+  "dens_wgrad_r1": {
+   "tables": 24,
+   "residual": 0.4904166666666667,
+   "auroc": 0.93009
+  },
+  "dens_wgrad_r2": {
+   "tables": 24,
+   "residual": 0.19875,
+   "auroc": 0.9799341666666667
+  },
+  "dens_wclust_r0": {
+   "tables": 24,
+   "residual": 0.5425,
+   "auroc": 0.9161575000000001
+  },
+  "dens_wclust_r1": {
+   "tables": 24,
+   "residual": 0.30624999999999997,
+   "auroc": 0.9572249999999999
+  },
+  "dens_wclust_r2": {
+   "tables": 24,
+   "residual": 0.09416666666666668,
+   "auroc": 0.9890875
+  }
+ }
+}

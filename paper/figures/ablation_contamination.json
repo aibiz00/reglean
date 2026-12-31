@@ -1,0 +1,269 @@
+{
+ "note": "Summary numbers behind Figures 5 and 7. Figure 5: AUROC of each variant minus ReGlean as [mean, lower, upper] (paired bootstrap 95% interval over datasets, bench seed 0) computed by paper/analysis/stage2_ablations.py from runs/bench/<benchmark>/ab:ab_*.csv. Figure 7: mean AUROC on 240 OddBench datasets with 0, 3, 5, 7 and 10% outliers among the context rows; paper/analysis/contamination.py recomputes them from runs/exp/cr.",
+ "ablation": {
+  "no density ratio": {
+   "ADBench": [
+    -0.006,
+    -0.012,
+    0.0
+   ],
+   "OddBench": [
+    -0.009,
+    -0.013,
+    -0.004
+   ],
+   "OvRBench": [
+    -0.013,
+    -0.016,
+    -0.01
+   ],
+   "DensBench": [
+    -0.038,
+    -0.044,
+    -0.032
+   ]
+  },
+  "no distance": {
+   "ADBench": [
+    -0.002,
+    -0.004,
+    0.0
+   ],
+   "OddBench": [
+    -0.002,
+    -0.004,
+    0.001
+   ],
+   "OvRBench": [
+    -0.004,
+    -0.005,
+    -0.002
+   ],
+   "DensBench": [
+    0.003,
+    0.002,
+    0.004
+   ]
+  },
+  "5 neighbours": {
+   "ADBench": [
+    -0.002,
+    -0.003,
+    0.0
+   ],
+   "OddBench": [
+    0.0,
+    -0.002,
+    0.002
+   ],
+   "OvRBench": [
+    -0.002,
+    -0.002,
+    -0.001
+   ],
+   "DensBench": [
+    -0.001,
+    -0.002,
+    -0.0
+   ]
+  },
+  "20 neighbours": {
+   "ADBench": [
+    -0.0,
+    -0.002,
+    0.001
+   ],
+   "OddBench": [
+    0.001,
+    -0.001,
+    0.004
+   ],
+   "OvRBench": [
+    -0.001,
+    -0.002,
+    -0.0
+   ],
+   "DensBench": [
+    -0.003,
+    -0.004,
+    -0.002
+   ]
+  },
+  "not monotone": {
+   "ADBench": [
+    -0.006,
+    -0.011,
+    -0.002
+   ],
+   "OddBench": [
+    -0.004,
+    -0.006,
+    -0.003
+   ],
+   "OvRBench": [
+    -0.008,
+    -0.01,
+    -0.007
+   ],
+   "DensBench": [
+    0.003,
+    0.002,
+    0.005
+   ]
+  },
+  "uniform neighbour weights": {
+   "ADBench": [
+    -0.001,
+    -0.003,
+    -0.0
+   ],
+   "OddBench": [
+    -0.0,
+    -0.002,
+    0.002
+   ],
+   "OvRBench": [
+    -0.002,
+    -0.002,
+    -0.001
+   ],
+   "DensBench": [
+    -0.002,
+    -0.003,
+    -0.002
+   ]
+  },
+  "no calibration": {
+   "ADBench": [
+    -0.009,
+    -0.015,
+    -0.004
+   ],
+   "OddBench": [
+    -0.005,
+    -0.007,
+    -0.002
+   ],
+   "OvRBench": [
+    -0.005,
+    -0.006,
+    -0.004
+   ],
+   "DensBench": [
+    -0.007,
+    -0.008,
+    -0.006
+   ]
+  },
+  "mean and SD": {
+   "ADBench": [
+    -0.003,
+    -0.004,
+    -0.001
+   ],
+   "OddBench": [
+    0.0,
+    -0.002,
+    0.002
+   ],
+   "OvRBench": [
+    -0.002,
+    -0.002,
+    -0.001
+   ],
+   "DensBench": [
+    -0.001,
+    -0.002,
+    0.0
+   ]
+  },
+  "max": {
+   "ADBench": [
+    -0.004,
+    -0.006,
+    -0.002
+   ],
+   "OddBench": [
+    -0.003,
+    -0.004,
+    0.0
+   ],
+   "OvRBench": [
+    -0.003,
+    -0.004,
+    -0.002
+   ],
+   "DensBench": [
+    -0.001,
+    -0.001,
+    0.0
+   ]
+  },
+  "linear": {
+   "ADBench": [
+    0.001,
+    -0.001,
+    0.003
+   ],
+   "OddBench": [
+    -0.0,
+    -0.001,
+    0.001
+   ],
+   "OvRBench": [
+    -0.001,
+    -0.002,
+    -0.0
+   ],
+   "DensBench": [
+    -0.003,
+    -0.004,
+    -0.002
+   ]
+  }
+ },
+ "contamination": {
+  "share of outliers in the context (%)": [
+   0,
+   3,
+   5,
+   7,
+   10
+  ],
+  "ReGlean": [
+   0.798,
+   0.726,
+   0.699,
+   0.675,
+   0.645
+  ],
+  "encoder": [
+   0.786,
+   0.724,
+   0.701,
+   0.68,
+   0.654
+  ],
+  "neighbour score": [
+   0.771,
+   0.653,
+   0.627,
+   0.609,
+   0.588
+  ],
+  "kNN": [
+   0.742,
+   0.703,
+   0.686,
+   0.671,
+   0.651
+  ],
+  "LOF": [
+   0.737,
+   0.65,
+   0.626,
+   0.607,
+   0.588
+  ]
+ }
+}

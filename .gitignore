@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+external/
+third_party/
+runs/logs/
+runs/cache/
+runs/rowscores/raw/
+runs/rowscores/stage2/
+paper/analysis/reports/logs/
