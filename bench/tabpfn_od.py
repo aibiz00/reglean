@@ -8,7 +8,7 @@ Reading used here (the text leaves two details open, both written down so they c
   - target features: a random subset of min(P, 100) columns (seeded); predictors: all other columns
   - context: up to 5,000 random train normals
   - each target's absolute error is divided by that column's train sd before averaging (columns are already
-    standardised on the benchmarks, so this only matters for constant columns, which are skipped)
+    standardized on the benchmarks, so this only matters for constant columns, which are skipped)
 TabPFN v2 explicitly (OutFormer used the original TabPFN; tabpfn >= 9 defaults to the gated v3.5). Needs the tabpfn
 environment (requirements-tabpfn.txt; TabPFN v2 regressor weights, ungated):
     bash scripts/setup_external.sh --tabpfn

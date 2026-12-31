@@ -12,7 +12,7 @@ bound is below 0 on at least two of the three public benchmarks.
 | ovrbench | 755 (0,1,2) | 0.740 / 0.740 / 0.696 / 0.701 | -0.000 [-0.000, +0.000] | -0.044 [-0.051, -0.037] | +0.005 [-0.004, +0.014] |
 | densbench | 352 (0,1,2) | 0.858 / 0.861 / 0.663 / 0.860 | +0.003 [+0.002, +0.004] | -0.198 [-0.216, -0.180] | +0.197 [+0.178, +0.216] |
 
-Judgement (public 3; DensBench shown only):
+Judgment (public 3; DensBench shown only):
 
 - (c) +balanced: no effect ([0, 0, 0])
 - (b) +calibrated z: drop ([-1, -1, -1])

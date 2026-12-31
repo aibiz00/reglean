@@ -3,7 +3,7 @@
 settings from the paper (Appx. E.3 "Inference"): average the outlier score over 50 random contexts, each up to 1,000
 training inliers and up to 100 features; inputs with d < 100 rescaled by 100 / d and zero-padded; no feature transform
 (config/test/default.yaml preprocess_transform null): input = GenericScorer z (reference mean / std, no clipping;
-14 ADBench Classical files, seed 0: 0.924 vs published 0.927; per-context re-standardisation 0.912 with clipping). Architecture from config/train/cl_trainer.yaml: emsize 512, nhid 1024, 8 heads, 10 layers, R 500.
+14 ADBench Classical files, seed 0: 0.924 vs published 0.927; per-context re-standardization 0.912 with clipping). Architecture from config/train/cl_trainer.yaml: emsize 512, nhid 1024, 8 heads, 10 layers, R 500.
 More than 100 features: max(50, 2 * ceil(P / 100)) contexts so every feature is used at least twice (plan section 4).
 Score: logit difference of the outlier head (same order as P(outlier)).
 $PFN -m bench.run --method outformer --bench adbench   (pfn environment, scripts/setup_external.sh)
@@ -34,7 +34,7 @@ class Scorer(FoMo):
         self.ctx = []
         for s in subsets(Z.shape[1], rng, self.n_ctx):
             C = Z[rng.choice(len(Z), min(self.rows, len(Z)), replace=False)][:, s]   # GenericScorer z (reference
-            self.ctx.append((s, 0.0, 1.0, self.prep(np.clip(C, -100, 100))))          # StandardScaler), not re-standardised
+            self.ctx.append((s, 0.0, 1.0, self.prep(np.clip(C, -100, 100))))          # StandardScaler), not re-standardized
 
     def inp(self, Z):
         return Z

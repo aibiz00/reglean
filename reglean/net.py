@@ -10,12 +10,12 @@ the same numbers as one table of a batch. Parameter names are unchanged, so earl
 Shapes (per table): context z (N, P), query z (Q, P); vis = measured; hide = query cells whose value is replaced by
 [MASK] (NLL targets). Parameter graph idx (P, K), feat (P, K, N_EDGE_FEAT) from graph.build.
 chip_graph=True: the chip axis attends over the chip kNN graph (graph.chip_graph) with the edge
-features (distance, neighbour spread, their ratio) as attention bias and value; hidden query cells are left out of the
+features (distance, neighbor spread, their ratio) as attention bias and value; hidden query cells are left out of the
 distances. chip_graph=False is the first design (dense attention over context chip tokens).
 Layer.off (set of "rel", "pop", "chip"): skip that axis in the query pass.
 Layer.drop (same names): skip that axis in the context and the query pass, in training too (train --axis_off:
 the model is trained without the axis).
-pop_dens=True: the query population axis also reads its softmax normaliser (Attn dens), a kernel
+pop_dens=True: the query population axis also reads its softmax normalizer (Attn dens), a kernel
 density of the query cell's state among the context cells of its column, independent of the context size.
 pop_summary=True: the query population axis reads the
 column's inducing-point summary of the context (the n_ind outputs of pop_sum) instead of the N context cells, so it
@@ -43,7 +43,7 @@ def mmean(x, m, dim):
 class Attn(nn.Module):
     """multi-head attention with a learned null key (a query whose keys are all masked reads the null).
     dens=True: also adds, per head, logsumexp of the scores over the usable keys minus log(their count) (the softmax
-    normaliser, a kernel density of the query among the keys that softmax throws away) through a Linear(heads, d)."""
+    normalizer, a kernel density of the query among the keys that softmax throws away) through a Linear(heads, d)."""
 
     def __init__(self, d, heads, dens=False):
         super().__init__()
@@ -91,7 +91,7 @@ def _gather_cols(x, idx):
 
 
 class RelAttn(nn.Module):
-    """relation axis: cell (i, j) attends to the measured graph neighbours (i, k) of its own chip and to its chip token."""
+    """relation axis: cell (i, j) attends to the measured graph neighbors (i, k) of its own chip and to its chip token."""
 
     def __init__(self, d, heads):
         super().__init__()
@@ -115,8 +115,8 @@ class RelAttn(nn.Module):
 
 
 class ChipAttn(nn.Module):
-    """chip axis on the chip kNN graph: chip r attends to its K context neighbours; edge features enter as value and as
-    a per-head attention bias, so the attention can weigh neighbours by distance and local spread."""
+    """chip axis on the chip kNN graph: chip r attends to its K context neighbors; edge features enter as value and as
+    a per-head attention bias, so the attention can weigh neighbors by distance and local spread."""
 
     def __init__(self, d, heads):
         super().__init__()
@@ -187,7 +187,7 @@ class Layer(nn.Module):
 
     def query(self, h, g, vis, idx, feat, hc, gc, visc, rowc, qg=None, Sc=None, h0=None, h0c=None):
         """query rows against this layer's context output (hc, gc); query rows never see each other.
-        qg = (idx, feat) of the query chips' context neighbours when chip_graph. self.off skips axes (knockout)."""
+        qg = (idx, feat) of the query chips' context neighbors when chip_graph. self.off skips axes (knockout)."""
         off = self.off | self.drop
         if "rel" not in off:
             h = self.rel(h, g, vis, idx, feat)
@@ -195,7 +195,7 @@ class Layer(nn.Module):
         if "pop" not in off:
             if self.pop_summary:                                                     # (B, P, n_ind, d), all usable
                 hp = self.pop_q(h.transpose(1, 2), Sc).transpose(1, 2)
-            elif self.pop_nbr:                          # same column, but only in the query chip's chip-graph neighbours
+            elif self.pop_nbr:                          # same column, but only in the query chip's chip-graph neighbors
                 ix = qg[0]                                                           # (B, Q, K) context rows
                 B, Q, K = ix.shape
                 N, P, d = hc.shape[1:]
@@ -274,7 +274,7 @@ def rank_feat(zq, zc, visc, loo=False):
     return torch.stack([2 * (lo + eq / 2) / n - 1, eq / n], -1).transpose(1, 2)
 
 
-S0_LOCAL = 0.05                                 # evid_norm: scale floor of the unit-normalised local evidence
+S0_LOCAL = 0.05                                 # evid_norm: scale floor of the unit-normalized local evidence
 
 
 class Net(nn.Module):
@@ -313,15 +313,15 @@ class Net(nn.Module):
 
     def local(self, feat):
         """Stage-2 local evidence from the chip-graph edge features (..., K, N_CHIP_FEAT) -> (...): tanh units on
-        log(d / kn) and log d with non-negative weights (softplus), summed over the neighbours with rank weights. Monotone:
-        a chip farther from its neighbours, relative to their own spacing or in absolute terms, never scores lower."""
+        log(d / kn) and log d with non-negative weights (softplus), summed over the neighbors with rank weights. Monotone:
+        a chip farther from its neighbors, relative to their own spacing or in absolute terms, never scores lower."""
         def raw(f):
             h = torch.tanh(f[..., [2, 0]] @ nn.functional.softplus(self.ev_w1).T + self.ev_b1) @ nn.functional.softplus(self.ev_w2)
             return (h * torch.softmax(self.ev_rk[:h.shape[-1]], 0)).sum(-1)
         if not getattr(self, "evid_norm", False):
             return raw(feat)
         # evid_norm: the output in units of the head's own response to log(d / kn)
-        # going 0 -> 1 at log d = 0. A head that shrinks its output no longer shrinks its standardised evidence against
+        # going 0 -> 1 at log d = 0. A head that shrinks its output no longer shrinks its standardized evidence against
         # the scale floor (an output MAD of 0.18 under the floor 0.3 is an effective coefficient of about 0.5).
         ref = feat.new_zeros(2, feat.shape[-2], feat.shape[-1])
         ref[1, :, 2] = 1
@@ -350,9 +350,9 @@ class Net(nn.Module):
         return (sc + torch.log(-torch.expm1(-sc))).clamp(-lim, lim)                     # -log(1 - p) -> log(p / (1 - p))
 
     def calibrate(self, cache, z, vis, ev=None, lf=None, rowk=None):
-        """Stage-2 in-table calibration: score unlabelled normal rows of the same table (not in the context) through the query
+        """Stage-2 in-table calibration: score unlabeled normal rows of the same table (not in the context) through the query
         pass and keep the median and MAD of their global logit and local evidence in the cache. Later queries are
-        standardised against them. z (B, R, P) or (R, P) as the cache.
+        standardized against them. z (B, R, P) or (R, P) as the cache.
         Scale = sqrt(MAD^2 + s0^2) with a learned floor s0 per evidence: on tables whose normal rows tie (few distinct
         values, duplicated rows) the MAD is 0 and a bare MAD would turn any difference into an unbounded z (the first stage-2
         runs diverged on P 4-7 tables this way, chip BCE in the thousands)."""
@@ -377,8 +377,8 @@ class Net(nn.Module):
             else:
                 med = x.median(-1, keepdim=True).values
                 mad = 1.4826 * (x - med).abs().median(-1, keepdim=True).values
-            st["m" + k] = torch.zeros_like(med) if getattr(self, "evid_nocenter", False) and k == "g" else med   # control: not centred
-            if getattr(self, "evid_noscale", False) and k == "g":   # control: global term centred only, not divided by its MAD
+            st["m" + k] = torch.zeros_like(med) if getattr(self, "evid_nocenter", False) and k == "g" else med   # control: not centered
+            if getattr(self, "evid_noscale", False) and k == "g":   # control: global term centered only, not divided by its MAD
                 st["s" + k] = torch.ones_like(mad)
             elif getattr(self, "cal_final", False):   # joint training: the final rule (score_stage2, train_stage2): MAD + 1e-6, no floor
                 st["s" + k] = mad + 1e-6
@@ -447,7 +447,7 @@ class Net(nn.Module):
             loc_in = lf if lf is not None else (self._rep_graph(g, cache) if self.evid_rep else qg[1])   # joint training: external features
             out["chip_g"], out["loc"] = out["chip"], self.local(loc_in)
             cal = cache.get("cal")
-            if cal is not None:                     # noisy-OR of the two standardised evidences, returned as its logit
+            if cal is not None:                     # noisy-OR of the two standardized evidences, returned as its logit
                 out["chip"] = self.combine(out["chip_g"], out["loc"], cal)
         if getattr(self, "return_g", False):                                 # encoder member aggregator (agg.py) reads the chip token
             out["g"] = g
@@ -582,7 +582,7 @@ def _check_batch(cgr, **kw):
         zc[b, :n, :p], vc[b, :n, :p], st[b, :p], rowc[b, :n], colc[b, :p] = z, v, s, True, True
         k = i.shape[1]
         ib[b, :p, :k], fb[b, :p, :k] = i, f
-        ib[b, :p, k:] = i[:, :1]                                                         # pad neighbour slots: repeat
+        ib[b, :p, k:] = i[:, :1]                                                         # pad neighbor slots: repeat
         fb[b, :p, k:] = f[:, :1]                                                         # (only for this test; K equal in training)
         zq[b, :, :p], vq[b, :, :p], hd[b, :, :p] = q, w, h
     with torch.no_grad():

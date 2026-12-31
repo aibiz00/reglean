@@ -1,6 +1,6 @@
 # Row-token readout (A) and type decomposition of adding vs staged (B): local evidence read from the encoder's row token (A) and type decomposition of adding vs staged (B)
 
-A  Is the local evidence that the head reads from raw neighbour statistics recoverable from the frozen encoder's row token?
+A  Is the local evidence that the head reads from raw neighbor statistics recoverable from the frozen encoder's row token?
    Same pipeline as ReGlean (score_stage2 with the released stage-2 head and an all-row context), one change: the head's
    local term l = loc(local_feats) is replaced by a per-table linear readout of l from the encoder's row token g (mean over
    the 8 members). The readout is fitted on the held-out train normals R only (label-free; 2-fold cross-fit on R, so the

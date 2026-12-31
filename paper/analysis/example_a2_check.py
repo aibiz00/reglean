@@ -68,7 +68,7 @@ print("\nOn a grid of 2,001 angles in [0, pi/2] and delta in {0.5, 1, 2, 3, 6}, 
       " tables both peak at t = pi/4 (equal weights), where they equal Phi(delta / 2).\n")
 
 # A.8, nonlinear fixed combinations: c* = log(e^{delta z1} + e^{delta z2}) is increasing in the likelihood ratio of the
-# outlier mixture (A + B) / 2 against the normal rows, so it maximises the mean AUROC over the pair (Neyman-Pearson).
+# outlier mixture (A + B) / 2 against the normal rows, so it maximizes the mean AUROC over the pair (Neyman-Pearson).
 softplus = lambda x: np.logaddexp(0, x)
 combos = {"c* = log(e^(delta z1) + e^(delta z2))": lambda z, d: np.logaddexp(d * z[:, 0], d * z[:, 1]),
           "max(z1, z2)": lambda z, d: z.max(1),

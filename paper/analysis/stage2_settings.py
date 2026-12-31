@@ -3,7 +3,7 @@
 Number of stage-2 tables. Pool: tables of the released allocation with table seeds 0-3 (reglean_s0 ... reglean_s3). Validation: the
 allocation halved (543 tables; one dens_mix table could not be drawn, 542 remain), table seed 5, never trained on. For draw r in
 {0, 1}: one permutation of the pool for each prior; size N takes the first round(N * share) tables of each prior, so the subsets
-are nested. Head seed = r. One optimiser step for 16 tables, validation loss every 100 steps, the best state is kept, stop after
+are nested. Head seed = r. One optimizer step for 16 tables, validation loss every 100 steps, the best state is kept, stop after
 2,000 steps without improvement or at 20,000 steps.
     for s in 0 1 2 3: mkdir -p runs/reglean/reglean_s$s; cp checkpoints/reglean_stage2/allocation.json runs/reglean/reglean_s$s/
                       python -m reglean.train_stage2_alloc dump --library existing --ctx full --seed $s --out runs/reglean/reglean_s$s
@@ -108,7 +108,7 @@ def head(out):
 
 def main():
     from bench.leaderboard import boot, fmt_boot, load as results
-    from paper.analysis.neighbour_score_alone import units
+    from paper.analysis.neighbor_score_alone import units
     R = results([ROOT / "results", ROOT / "runs" / "bench"])
     B = {"adbench": "ADBench", "oddbench": "OddBench", "ovrbench": "OvRBench", "densbench": "DensBench"}
     U = lambda m, b: units(R[b][m], b)

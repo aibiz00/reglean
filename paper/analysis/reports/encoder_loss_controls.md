@@ -1,7 +1,7 @@
 # Controls on our encoder from one checkpoint
 
 Controls on our encoder that start from one checkpoint (Table 3b, Appendix D.5). F: encoder frozen; J: shared loss on the calibrated
-combination; S: encoder on its own loss, head on detached scores; N: shared loss without centring and scaling. Per file: AUROC averaged over
+combination; S: encoder on its own loss, head on detached scores; N: shared loss without centering and scaling. Per file: AUROC averaged over
 bench seeds 0-2 (files present in both arms), paired bootstrap 95% over files. A comparison is printed only when both arms have all three
 public benchmarks; DensBench is shown, not used in a criterion.
 
@@ -24,9 +24,9 @@ public benchmarks; DensBench is shown, not used in a criterion.
 | N backbone − +balanced ≥ −0.01 (no loss) | -0.002 [-0.005, +0.001] (n 121) | -0.008 [-0.010, -0.007] (n 690) | -0.010 [-0.012, -0.008] (n 755) | -0.039 [-0.054, -0.026] (n 352) | not met (1/3) |
 | N backbone − +balanced < −0.01 (lower) | -0.002 [-0.005, +0.001] (n 121) | -0.008 [-0.010, -0.007] (n 690) | -0.010 [-0.012, -0.008] (n 755) | -0.039 [-0.054, -0.026] (n 352) | not met (0/3) |
 | N backbone − J backbone (extra) | +0.041 [+0.027, +0.054] (n 121) | +0.035 [+0.028, +0.042] (n 690) | +0.031 [+0.025, +0.037] (n 755) | -0.042 [-0.059, -0.027] (n 352) | (reported) |
-| centring-only − +balanced ≥ −0.01 (centring alone) | -0.003 [-0.007, -0.000] (n 121) | -0.010 [-0.013, -0.007] (n 690) | -0.009 [-0.012, -0.007] (n 755) | -0.036 [-0.050, -0.024] (n 352) | not met (1/3) |
-| centring-only − +balanced < −0.01 (not alone) | -0.003 [-0.007, -0.000] (n 121) | -0.010 [-0.013, -0.007] (n 690) | -0.009 [-0.012, -0.007] (n 755) | -0.036 [-0.050, -0.024] (n 352) | not met (0/3) |
-| centring-only − +calibrated z (extra) | +0.024 [+0.011, +0.037] (n 121) | +0.039 [+0.031, +0.048] (n 690) | +0.038 [+0.030, +0.048] (n 755) | +0.196 [+0.166, +0.227] (n 352) | (reported) |
+| centering-only − +balanced ≥ −0.01 (centering alone) | -0.003 [-0.007, -0.000] (n 121) | -0.010 [-0.013, -0.007] (n 690) | -0.009 [-0.012, -0.007] (n 755) | -0.036 [-0.050, -0.024] (n 352) | not met (1/3) |
+| centering-only − +balanced < −0.01 (not alone) | -0.003 [-0.007, -0.000] (n 121) | -0.010 [-0.013, -0.007] (n 690) | -0.009 [-0.012, -0.007] (n 755) | -0.036 [-0.050, -0.024] (n 352) | not met (0/3) |
+| centering-only − +calibrated z (extra) | +0.024 [+0.011, +0.037] (n 121) | +0.039 [+0.031, +0.048] (n 690) | +0.038 [+0.030, +0.048] (n 755) | +0.196 [+0.166, +0.227] (n 352) | (reported) |
 | seeds 0-2: F − S > 0 (staged higher) | -0.000 [-0.001, +0.001] (n 121) | -0.001 [-0.002, -0.000] (n 690) | -0.001 [-0.001, +0.000] (n 755) | -0.015 [-0.020, -0.010] (n 352) | not met (0/3) |
 | seeds 0-2: F − S < 0 (split higher) | -0.000 [-0.001, +0.001] (n 121) | -0.001 [-0.002, -0.000] (n 690) | -0.001 [-0.001, +0.000] (n 755) | -0.015 [-0.020, -0.010] (n 352) | not met (1/3) |
 | seeds 0-2: F − N > 0 (staged higher) | +0.004 [+0.001, +0.007] (n 121) | +0.004 [+0.002, +0.006] (n 690) | +0.004 [+0.002, +0.006] (n 755) | -0.013 [-0.019, -0.008] (n 352) | MET (3/3) |

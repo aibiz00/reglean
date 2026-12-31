@@ -41,7 +41,7 @@ Masking (share of test anomalies whose nearest context row is a contaminant): 0%
 | v2 reglean mean | 0.7967 | 0.7246 | 0.6979 | 0.6739 | 0.6448 |
 | v2 − kNN grid | +0.0543 [+0.0415, +0.0676] | +0.0216 [+0.0049, +0.0396] | +0.0119 [-0.0065, +0.0310] | +0.0031 [-0.0154, +0.0220] | -0.0063 [-0.0249, +0.0128] |
 
-## k = 20 neighbours (D.4 head, clean tables) against the final configuration, 240 datasets
+## k = 20 neighbors (D.4 head, clean tables) against the final configuration, 240 datasets
 
 | | 0% | 3% | 5% | 7% | 10% |
 |---|---:|---:|---:|---:|---:|
@@ -50,7 +50,7 @@ Masking (share of test anomalies whose nearest context row is a contaminant): 0%
 | k20 reglean mean | 0.7981 | 0.7303 | 0.7036 | 0.6802 | 0.6506 |
 | k20 − kNN grid | +0.0558 [+0.0430, +0.0685] | +0.0273 [+0.0115, +0.0447] | +0.0175 [+0.0004, +0.0360] | +0.0094 [-0.0089, +0.0286] | -0.0004 [-0.0183, +0.0180] |
 
-## k = 20 neighbours + stage-2 contamination against the final configuration, 240 datasets
+## k = 20 neighbors + stage-2 contamination against the final configuration, 240 datasets
 
 | | 0% | 3% | 5% | 7% | 10% |
 |---|---:|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ Masking (share of test anomalies whose nearest context row is a contaminant): 0%
 | k20c reglean mean | 0.7977 | 0.7297 | 0.7031 | 0.6797 | 0.6504 |
 | k20c − kNN grid | +0.0553 [+0.0428, +0.0685] | +0.0267 [+0.0103, +0.0437] | +0.0171 [-0.0003, +0.0356] | +0.0089 [-0.0088, +0.0275] | -0.0007 [-0.0188, +0.0185] |
 
-## A2: ZEN-style trust weights on neighbour distances (lambda 0.5) against the final configuration, 240 datasets
+## A2: ZEN-style trust weights on neighbor distances (lambda 0.5) against the final configuration, 240 datasets
 
 | | 0% | 3% | 5% | 7% | 10% |
 |---|---:|---:|---:|---:|---:|
@@ -70,7 +70,7 @@ Masking (share of test anomalies whose nearest context row is a contaminant): 0%
 
 ## A1: contamination in one source only, 240 datasets (drop from the final configuration at 0%)
 
-enc = encoder context, loc = local neighbours, cal = held-out calibration rows R; all = the final configuration.
+enc = encoder context, loc = local neighbors, cal = held-out calibration rows R; all = the final configuration.
 
 | score · source | 3% | 5% | 7% | 10% |
 |---|---:|---:|---:|---:|

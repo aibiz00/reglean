@@ -232,7 +232,7 @@ def score(net, pmax, Xtr, Xte, rng, ens=8, cols="corr"):
 
 def _rep_ratio(Q, R=None):
     """mean over the 10 nearest rows of R of log(d / kn) in representation space (graph.chip_graph, every dimension
-    measured; kn = the neighbour's own 10-NN mean distance within R). R None: the rows of Q against each other, self
+    measured; kn = the neighbor's own 10-NN mean distance within R). R None: the rows of Q against each other, self
     excluded (the calibration rows' own scores)."""
     if R is None:
         m = torch.ones_like(Q, dtype=torch.bool)
@@ -246,7 +246,7 @@ def score_rep(net, pmax, Xtr, Xte, rng, ens=8, ab=(1.0, -3.0, 1.0, -3.0), s0=0.3
     """Stage 2, 'one representation, two readouts': per member, the
     calibration rows (train normals kept out of the context, min(ncal, n / 4)) go through the same query pass as the test
     rows. Global evidence = the chip logit; local evidence = how sparse the row's last-layer chip representation g sits
-    among the calibration rows' g (_rep_ratio, no parameters). Both standardised on the calibration rows (median, MAD with
+    among the calibration rows' g (_rep_ratio, no parameters). Both standardized on the calibration rows (median, MAD with
     floor s0), combined by the fixed noisy-OR of Net.combine. Any checkpoint (no evidence head needed). -> (n_test,)"""
     n = len(Xtr)
     nc = min(ncal, n // 4) if n >= 40 else 0
@@ -272,7 +272,7 @@ def score_rep(net, pmax, Xtr, Xte, rng, ens=8, ab=(1.0, -3.0, 1.0, -3.0), s0=0.3
     return np.mean(S, 0)
 
 
-FULL_CTX = 20000   # neighbour statistics over all training rows (up to 20,000): context = all train rows up to this cap, one draw (as the kNN union's cap)
+FULL_CTX = 20000   # neighbor statistics over all training rows (up to 20,000): context = all train rows up to this cap, one draw (as the kNN union's cap)
 
 
 def _self_kdist(zc, mc, k, B=1024):
@@ -290,8 +290,8 @@ def _self_kdist(zc, mc, k, B=1024):
 
 def local_feats(A, B, rng, ens=8, k=10, ctx=512):
     """the model's own chip-graph input for the rows of B, no network: (len(B), k, 5) = log d, log kn, log(d / kn), rank,
-    co-measured share of the k nearest context rows in distance order (graph.chip_graph; d = distance to the neighbour,
-    kn = that neighbour's own mean k-NN distance). Context = min(512, len(A)) random rows of A, mean over `ens` contexts;
+    co-measured share of the k nearest context rows in distance order (graph.chip_graph; d = distance to the neighbor,
+    kn = that neighbor's own mean k-NN distance). Context = min(512, len(A)) random rows of A, mean over `ens` contexts;
     all columns."""
     out = 0
     for _ in range(ens):
@@ -302,14 +302,14 @@ def local_feats(A, B, rng, ens=8, k=10, ctx=512):
         kd = _self_kdist(zc, mc, k)                                      # chunked (memory), same values as chip_graph(...)[2]
         F = torch.cat([chip_graph(f(np.nan_to_num(zq)), f(np.isfinite(zq), torch.bool), zc, mc, kdist=kd, k=k)[1]
                        for zq in (to_z(B[i:i + 1024], med, sd) for i in range(0, len(B), 1024))])
-        if F.shape[1] < k:                                           # tiny context: repeat the farthest neighbour
+        if F.shape[1] < k:                                           # tiny context: repeat the farthest neighbor
             F = torch.cat([F, F[:, -1:].expand(-1, k - F.shape[1], -1)], 1)
         out = out + F.cpu().numpy() / ens
     return out
 
 
 def local_ratio(A, B, rng, ens=8):
-    """local_feats reduced to one number per row: the mean over the 10 neighbours of log(d / kn)."""
+    """local_feats reduced to one number per row: the mean over the 10 neighbors of log(d / kn)."""
     return local_feats(A, B, rng, ens)[..., 2].mean(1)
 
 
@@ -326,7 +326,7 @@ _z = lambda x, ref: (x - np.median(ref)) / (np.median(np.abs(ref - np.median(ref
 
 def score_local(net, pmax, Xtr, Xte, rng):
     """Encoder score combined with local_ratio: max(z_global, z_local), 'unusual for the whole table or unusual for its
-    neighbours'. Each evidence is standardised (median,
+    neighbors'. Each evidence is standardized (median,
     MAD) on held-out train normals. Fewer than 40 train rows: the plain score. -> (n_test,)"""
     s = score(net, pmax, Xtr, Xte, rng).mean(0)
     if len(Xtr) < 40:
@@ -347,7 +347,7 @@ def _stage2_local(h):
 
 
 def score_stage2_local(net, pmax, Xtr, Xte, rng, head=None, ctx=512):
-    """The stage-2 local evidence alone, standardised on held-out train normals as in score_stage2
+    """The stage-2 local evidence alone, standardized on held-out train normals as in score_stage2
     (no encoder pass, no combination). net / pmax are unused (same signature as the other scorers). -> (n_test,)"""
     loc = _stage2_local(head or _stage2_head())
     lf = lambda A_, B_: local_feats(A_, B_, rng, ens=8 if ctx <= 512 else 1, ctx=ctx)   # as in score_stage2
@@ -361,8 +361,8 @@ def score_stage2_local(net, pmax, Xtr, Xte, rng, head=None, ctx=512):
 
 def union_plug(glob, Xtr, Xte, rng, cols=(0, 2)):
     """The untrained union of score_plus_lfdr on top of any frozen global scorer glob(context rows,
-    query rows): k = 10 neighbour statistics of local_feats over all train rows (cap 20,000), log d and log(d / kappa) averaged
-    over the neighbours, each standardised on the held-out rows R, max with the backbone's z on R; same R / C split as
+    query rows): k = 10 neighbor statistics of local_feats over all train rows (cap 20,000), log d and log(d / kappa) averaged
+    over the neighbors, each standardized on the held-out rows R, max with the backbone's z on R; same R / C split as
     score_plug."""
     s = glob(Xtr, Xte)
     if len(Xtr) < 40:
@@ -398,8 +398,8 @@ def score_plug(glob, Xtr, Xte, rng, head, ctx):     # no defaults: pass the head
 
 def score_stage2(net, pmax, Xtr, Xte, rng, head=None, ctx=512):
     """Stage 2: frozen encoder score + a learned local head on local_feats, each
-    standardised on held-out train normals, combined by noisy-OR. The default head (78 parameters, checkpoints/reglean_stage2/head.npz = the released stage-2 head, python -m reglean.train_stage2 head) is
-    monotone in log(d / kn) and log d: tanh units with non-negative weights, then a weighted sum over the neighbour ranks.
+    standardized on held-out train normals, combined by noisy-OR. The default head (78 parameters, checkpoints/reglean_stage2/head.npz = the released stage-2 head, python -m reglean.train_stage2 head) is
+    monotone in log(d / kn) and log d: tanh units with non-negative weights, then a weighted sum over the neighbor ranks.
     -> -log(1 - p) (n_test,). Fewer than 40 train rows: the plain encoder score."""
     s = score(net, pmax, Xtr, Xte, rng).mean(0)
     if len(Xtr) < 40:
@@ -410,14 +410,14 @@ def score_stage2(net, pmax, Xtr, Xte, rng, head=None, ctx=512):
     R, C, sr = _held_out(net, pmax, Xtr, rng)
     a = h["ab"]
     lf = lambda A_, B_: local_feats(A_, B_, rng, ens=8 if ctx <= 512 else 1, ctx=ctx)   # ctx > 512: one draw of all rows
-    g = s if "g_raw" in h and h["g_raw"] else _z(s, sr)   # a head trained on the raw (uncentred) global logit
+    g = s if "g_raw" in h and h["g_raw"] else _z(s, sr)   # a head trained on the raw (uncentered) global logit
     return (sp(abs(a[0]) * g + a[1])
             + sp(abs(a[2]) * _z(loc(lf(Xtr, Xte)), loc(lf(C, R))) + a[3]))
 
 
 def _score_plus(net, pmax, Xtr, Xte, rng, *dets):
     """review baseline: encoder score and an off-the-shelf detector `det(train) -> scorer`,
-    each standardised on the same held-out train normals as score_stage2, combined by max. Shows what a plain ensemble with
+    each standardized on the same held-out train normals as score_stage2, combined by max. Shows what a plain ensemble with
     LOF / kNN gives, to compare with the learned head. Detector train rows capped at 20,000."""
     s = score(net, pmax, Xtr, Xte, rng).mean(0)
     if len(Xtr) < 40:
@@ -458,10 +458,10 @@ def score_plus_knn(net, pmax, Xtr, Xte, rng):
 
 
 def _score_plus_lf(net, pmax, Xtr, Xte, rng, cols):
-    """Untrained union in the local head's own space. k = 10 neighbour statistics of local_feats
+    """Untrained union in the local head's own space. k = 10 neighbor statistics of local_feats
     over all train rows (cap 20,000), each calibrated on the held-out normals exactly as score_stage2 (same R, C, same rng
     order: encoder score, held-out split, test features, calibration features), combined with the encoder z by max.
-    cols: 0 = log d, 2 = log(d / kappa), each averaged over the 10 neighbours."""
+    cols: 0 = log d, 2 = log(d / kappa), each averaged over the 10 neighbors."""
     s = score(net, pmax, Xtr, Xte, rng).mean(0)
     if len(Xtr) < 40:
         return s

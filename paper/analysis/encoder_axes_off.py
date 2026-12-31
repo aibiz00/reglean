@@ -1,5 +1,5 @@
 """Which axes carry the encoder on the public benchmarks (Appendix D.2)? One part is switched off at query time (no retraining): relation axis (-norel), population axis (-nopop),
-row/neighbour axis (-nochip), history features (-nohist).
+row/neighbor axis (-nochip), history features (-nohist).
 
     PYTHONPATH=. python paper/analysis/encoder_axes_off.py   -> paper/analysis/reports/encoder_axes_off.md
 
@@ -15,7 +15,7 @@ from bench.leaderboard import boot, fmt_boot, load
 
 ROOT = Path(__file__).resolve().parents[2]
 ENC = "reglean-encoder"
-KO = {"-norel": "relation axis", "-nopop": "population axis", "-nochip": "row (neighbour) axis", "-nohist": "history features",
+KO = {"-norel": "relation axis", "-nopop": "population axis", "-nochip": "row (neighbor) axis", "-nohist": "history features",
       "-nopop-nohist": "population + history"}      # is the population axis redundant with the history features?
 
 

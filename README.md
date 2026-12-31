@@ -8,15 +8,15 @@ training on that table. It keeps two scores apart:
 
 - **Encoder score** z_g: how unusual a row is for the table as a whole, from an encoder of table cells (0.53M parameters) that is
   pretrained on synthetic tables and then frozen (stage 1).
-- **Neighbour score** z_l: how far and how sparse a row is relative to its 10 nearest training rows (distance and density ratio),
+- **Neighbor score** z_l: how far and how sparse a row is relative to its 10 nearest training rows (distance and density ratio),
   read by a monotone head with 74 parameters that is fitted to synthetic tables whose outliers the frozen encoder misses (stage 2).
 
-Both are standardised on held-out normal rows of the table (median and MAD) and combined by a noisy-OR with four coefficients.
+Both are standardized on held-out normal rows of the table (median and MAD) and combined by a noisy-OR with four coefficients.
 
 ## Contents
 
 ```
-reglean/          encoder (net.py), neighbour graph (graph.py), inference (infer.py), training (train.py, train_stage2*.py),
+reglean/          encoder (net.py), neighbor graph (graph.py), inference (infer.py), training (train.py, train_stage2*.py),
                   synthetic tables (gen.py, synth.py)
 checkpoints/      reglean_encoder (stage 1), reglean_stage2 (head, coefficients and the allocation of the stage-2 tables)
 bench/            benchmark loading, scoring, baseline wrappers, DensBench generator, timing; see bench/README.md
@@ -56,12 +56,12 @@ import numpy as np
 from reglean.infer import load, score_stage2
 
 net, pmax = load("checkpoints/reglean_encoder")                    # stage 1: frozen encoder
-head = dict(np.load("checkpoints/reglean_stage2/head.npz"))        # stage 2: neighbour head and combination
+head = dict(np.load("checkpoints/reglean_stage2/head.npz"))        # stage 2: neighbor head and combination
 scores = score_stage2(net, pmax, X_train, X_test, np.random.default_rng(0), head, 20000)   # higher = more outlying
 ```
 
 `X_train` holds (mostly) normal rows and `X_test` the rows to score, as numeric arrays with the same columns. Missing cells may be
-NaN; the number and the order of columns can differ between tables. `20000` caps the training rows that the neighbour search reads.
+NaN; the number and the order of columns can differ between tables. `20000` caps the training rows that the neighbor search reads.
 It runs on a GPU or a CPU.
 
 To add the frozen head to another detector (Section 5.5), pass its scoring function:
@@ -106,10 +106,10 @@ python -m reglean.train_stage2 head --out $O          # -> $O/head.npz (released
 
 To build stage 2 on your own encoder, pass its folder as `--base`.
 
-## Data and licences
+## Data and licenses
 
 - Code: MIT (`LICENSE`). Stored results and DensBench: CC BY 4.0 (`LICENSE-DATA.md`).
 - ADBench (Han et al., NeurIPS 2022): BSD 2-Clause. OddBench, OvRBench and SynBench (macrOData; Ding et al., 2026): MIT. The
   benchmarks are downloaded from their sources and not redistributed.
 - OutFormer, FoMo-0D, TACTIC, ZEN, OFA-TAD and TabPFN are not redistributed. ZEN uses TabPFN-3 weights, which have a non-commercial
-  licence.
+  license.

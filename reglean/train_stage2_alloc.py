@@ -59,7 +59,7 @@ LIB = "h9"
 PROBE_SEED = 0                                  # --probe-seed k: probe tables 70,000,000 + 10^6 k + 1000 n + i
 SEED = 0                                        # --seed s: stage-2 tables use seeds 80,000,000 + 10^6 s + i (s = 0: as before)
 GATE = False                                    # --gate: allocate by missed local outliers (Mindermann et al. 2022 style)
-FK = {}                                         # feats_k options; --ctx full: {"ctx": inf.FULL_CTX, "ens": 1} (neighbour statistics over all training rows, up to 20,000)
+FK = {}                                         # feats_k options; --ctx full: {"ctx": inf.FULL_CTX, "ens": 1} (neighbor statistics over all training rows, up to 20,000)
 
 
 CONTAM = False
@@ -211,7 +211,7 @@ if __name__ == "__main__":
     ap.add_argument("--n-probe", type=int, default=24, help="probe: tables per prior")
     ap.add_argument("--seed", type=int, default=0, help="dump: table seed offset")
     ap.add_argument("--gate", action="store_true", help="probe also records missed-and-local share; allocate by it")
-    ap.add_argument("--k", type=int, default=10, help="dump: neighbours per row in the local features (Figure 5)")
+    ap.add_argument("--k", type=int, default=10, help="dump: neighbors per row in the local features (Figure 5)")
     ap.add_argument("--ctx", choices=("512", "full"), default="512", help="local features: 512-row context x 8 draws, or all rows once")
     ap.add_argument("--src", default=str(RUNS / "reglean" / "reglean_s2"))
     ap.add_argument("--contam", action="store_true", help="stage-1 context contamination in the stage-2 tables")
@@ -220,7 +220,7 @@ if __name__ == "__main__":
     LIB, LIBRARY = a.library, LIBRARIES[a.library]
     FK = {"ctx": inf.FULL_CTX, "ens": 1} if a.ctx == "full" else {}
     if a.k != 10:
-        FK["k"] = a.k                                # Figure 5: neighbours per row
+        FK["k"] = a.k                                # Figure 5: neighbors per row
     GATE, SEED, PROBE_SEED, N_PROBE = a.gate, a.seed, a.probe_seed, a.n_probe
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

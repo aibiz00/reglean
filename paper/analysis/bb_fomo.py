@@ -4,7 +4,7 @@ Figure 1b). bo_outformer.py does the same for a 4-layer OutFormer and imports th
 Conditions (--cond), with the names of the stored results runs/bench/<benchmark>/bb_<cond>[_s1|_s2].csv:
   i      the backbone from scratch on its own Gaussian-mixture prior
   ii_x   prior enrichment: as i, each step with probability 0.35 on stage-2 tables, own loss, no head
-  iv_x   joint training from scratch on the tables of ii_x: backbone and neighbour head on the shared loss
+  iv_x   joint training from scratch on the tables of ii_x: backbone and neighbor head on the shared loss
   iii_r  frozen attachment: i with a stage-2 head fitted for it (reglean.train_stage2_alloc --base fomo0d); evaluation only
   v_u    untrained union on i; evaluation only
 continued from the converged i of the same training seed, with the head at 1e-3 and the backbone at its own learning rate:
@@ -212,7 +212,7 @@ def init(net, cond, folder, tag_alloc):
     return (h if cond in HEADED + ("iv_wn",) else None), alloc
 
 
-def optimiser(net, head, cond, lr):
+def optimizer(net, head, cond, lr):
     if cond in CONT + ("iv_wn",):
         frozen = cond in ("iii_w", "iii_ws")
         net.requires_grad_(not frozen)
@@ -232,7 +232,7 @@ def fit(net, cond, steps, out, lr, warm, floor, folder, tag_alloc, ds_fn, n_ds, 
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     head, alloc = init(net, cond, folder, tag_alloc) if cond != "i" else (None, None)
     rng_x, rng_f = np.random.default_rng(_key(11, rng_id)), np.random.default_rng(_key(12, rng_id))
-    opt, params = optimiser(net, head, cond, lr)
+    opt, params = optimizer(net, head, cond, lr)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: s / max(1, warm) if s < warm else
                                               max(floor, floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, steps - warm)))))
     ce, gen_ = nn.CrossEntropyLoss(), torch.Generator().manual_seed(SEED)

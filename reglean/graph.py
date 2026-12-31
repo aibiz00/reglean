@@ -7,7 +7,7 @@ Edge features: Pearson r, Spearman rho, co-measured share, slope of j on k (clip
 
 Chip graph (chip_graph, 3.3b): each chip's K_CHIP nearest context chips by the mean squared z difference over the cells
 both measured (v8's chip distance). Context chips exclude themselves. Edge features: log distance, log of the
-neighbour's own mean distance to its K_CHIP context neighbours (its local spread), their log ratio (the LOF ingredient),
+neighbor's own mean distance to its K_CHIP context neighbors (its local spread), their log ratio (the LOF ingredient),
 rank / K_CHIP, co-measured share.
 
 python -m reglean.graph      (self-check)
@@ -91,7 +91,7 @@ def chip_d2(za, ma, zb, mb, P=None):
 
 def chip_graph(zq, mq, zc, mc, kdist=None, k=K_CHIP, P=None):
     """query chips (Q, P) against context chips (N, P) -> idx (Q, k), feat (Q, k, N_CHIP_FEAT), and for the context
-    itself (kdist None, zq is zc) also kdist (N,), the context chips' own mean distance to their k neighbours."""
+    itself (kdist None, zq is zc) also kdist (N,), the context chips' own mean distance to their k neighbors."""
     self_graph = kdist is None
     d2, share = chip_d2(zq, mq, zc, mc, P)
     d2 = torch.where(share > 0, d2, torch.full_like(d2, 1e6))
@@ -135,7 +135,7 @@ def _check():
     i2, _ = build(X[:, :3], M=8, R=4)
     assert i2.shape == (3, 2)
     print("graph ok", idx[0].tolist(), feat[0, :, :2].numpy().round(2).tolist())
-    # chip graph: a point just outside a tight cluster has a large distance ratio to its neighbours' spread
+    # chip graph: a point just outside a tight cluster has a large distance ratio to its neighbors' spread
     Zc = torch.tensor(np.r_[rng.normal(0, 0.1, (100, 4)), 6 + rng.normal(0, 1, (100, 4))], dtype=torch.float32)
     Mc = torch.ones_like(Zc, dtype=torch.bool)
     ci, cf, kd = chip_graph(Zc, Mc, Zc, Mc)

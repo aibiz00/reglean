@@ -106,7 +106,7 @@ def task(rng, pmax, sources=gen.SOURCES, shuffle=False, aug=False, hide_max=HIDE
     Xp = Xin[:0]
     if n_pool:
         Xp, Xin = Xin[len(Xin) - n_pool:], Xin[:len(Xin) - n_pool]
-    if n_cal:                                                               # stage 2: unlabelled normals for the in-table calibration
+    if n_cal:                                                               # stage 2: unlabeled normals for the in-table calibration
         Xk, Xin = Xin[len(Xin) - n_cal:], Xin[:len(Xin) - n_cal]
     if n_spec:
         Xs, Xin = Xin[len(Xin) - n_spec:], Xin[:len(Xin) - n_spec]
@@ -219,8 +219,8 @@ def tensors(t, dev):
 
 def collate(ts, dev):
     """tasks -> one padded batch. Parameters are padded to max P + 1: the extra column is unmeasured
-    everywhere and the padded neighbour slots of small tables point to it, so they are masked out of the relation axis
-    (repeating a real neighbour would change the softmax). Padded context chips and query rows have no measured cell."""
+    everywhere and the padded neighbor slots of small tables point to it, so they are masked out of the relation axis
+    (repeating a real neighbor would change the softmax). Padded context chips and query rows have no measured cell."""
     B = len(ts)
     Pm = max(t["P"] for t in ts) + 1
     Nm = max(len(t["zc"]) for t in ts)
@@ -361,12 +361,12 @@ def main():
     ap.add_argument("--clean", action="store_true", help="no context contamination, no missing cells")
     ap.add_argument("--augz", action="store_true", help="stronger skewed marginal augmentation")
     ap.add_argument("--norm", default="iqr", choices=("iqr", "deg"), help="z scale rule")
-    ap.add_argument("--pop_dens", action="store_true", help="query population axis also reads its softmax normaliser")
+    ap.add_argument("--pop_dens", action="store_true", help="query population axis also reads its softmax normalizer")
     ap.add_argument("--qgate", default="", help="layers (e.g. 0) whose query population axis update gets a learned per-cell gate (POP_ROUTING_PLAN R4)")
     ap.add_argument("--qgate_b0", type=float, default=4.0, help="initial gate bias (1: sigmoid 0.73, responsive)")
     ap.add_argument("--pop_marg", action="store_true", help="query population axis matches on value embeddings only (POP_ROUTING 8)")
     ap.add_argument("--pop_drop", type=float, default=0.0, help="training: skip the query population axis per table and layer (POP_ROUTING 8)")
-    ap.add_argument("--pop_nbr", action="store_true", help="query population axis reads only chip-graph neighbours (POP_ROUTING 9)")
+    ap.add_argument("--pop_nbr", action="store_true", help="query population axis reads only chip-graph neighbors (POP_ROUTING 9)")
     ap.add_argument("--chip_prepop", action="store_true", help="query chip pooling reads the cells before the pop axis (POP_ROUTING 12)")
     ap.add_argument("--hist", type=int, default=0, help="history rows per training table; cells get history evidence (hist_feat)")
     ap.add_argument("--spec", type=float, default=0.0, help="E1b: share of tables whose anomalies are one item outside its normal range")
@@ -381,8 +381,8 @@ def main():
     ap.add_argument("--cal_final", action="store_true", help="joint training: in-table calibration by the final rule (MAD + 1e-6, no floor)")
     ap.add_argument("--s2_share", type=float, default=0.0, help="joint training: share of tables drawn from the stage-2 allocation")
     ap.add_argument("--s2_alloc", default="", help="joint training: allocation.json of the stage-2 run (weights per source)")
-    ap.add_argument("--evid_noscale", action="store_true", help="control: with --evid, the global logit is centred by its per-table median but not divided by its MAD")
-    ap.add_argument("--evid_nocenter", action="store_true", help="control: with --evid, the global logit is not centred by its per-table median")
+    ap.add_argument("--evid_noscale", action="store_true", help="control: with --evid, the global logit is centered by its per-table median but not divided by its MAD")
+    ap.add_argument("--evid_nocenter", action="store_true", help="control: with --evid, the global logit is not centered by its per-table median")
     ap.add_argument("--bal", action="store_true", help="control: class-balanced chip loss per table (as --evid --cal_final) without --evid")
     ap.add_argument("--evid_gonly", action="store_true", help="control: with --evid, the loss is the calibrated global term alone (local head unused)")
     ap.add_argument("--evid_split", action="store_true", help="separate losses for the global logit and the local evidence")

@@ -15,17 +15,17 @@ PUB = ("adbench", "oddbench", "ovrbench")
 N = {"adbench": 121, "oddbench": 690, "ovrbench": 755, "densbench": 352}
 ALL = PUB + ("densbench",)
 Y, X = "✓", "✗"
-# label, backbone csv (m5e_*), final csv (joint-*), trained: backbone/global/local, objective into backbone: centring/division/head gradient
+# label, backbone csv (m5e_*), final csv (joint-*), trained: backbone/global/local, objective into backbone: centering/division/head gradient
 ROWS = [
     ("Own loss", "m5_alone_s0", None, (Y, X, X), (X, X, X)),
     ("Own loss + class balance (reference)", "m5l_bal_s0", None, (Y, X, X), (X, X, X)),
     ("+ calibrated global term (diagnostic)", "m5c_gonly_s0", None, (Y, Y, X), (Y, Y, Y)),
     ("  − scale division (diagnostic)", "m5m_noscale_s0", None, (Y, Y, X), (Y, X, Y)),
-    ("  − median centring, division kept (diagnostic)", "m5m_centeronly_s0", None, (Y, Y, X), (X, Y, Y)),
-    ("  − median centring and division (diagnostic)", "m5m_nocenter_s0", None, (Y, Y, X), (X, X, Y)),
+    ("  − median centering, division kept (diagnostic)", "m5m_centeronly_s0", None, (Y, Y, X), (X, Y, Y)),
+    ("  − median centering and division (diagnostic)", "m5m_nocenter_s0", None, (Y, Y, X), (X, X, Y)),
     ("Joint, full head (J)", "m5_joint_s0", "joint-m5joint-s0", (Y, Y, Y), (Y, Y, Y)),
     ("Joint, head gradient stopped (S)", "m5m_split_s0", "joint-m5msplit-s0", (Y, Y, Y), (X, X, X)),
-    ("Joint, no median centring or division (N)", "m5x_nocenter_s0", "joint-m5xnocenter-s0", (Y, Y, Y), (X, X, Y)),
+    ("Joint, no median centering or division (N)", "m5x_nocenter_s0", "joint-m5xnocenter-s0", (Y, Y, Y), (X, X, Y)),
     ("Staged, backbone frozen (F)", None, "joint-m5mfrozen-s0", (X, Y, Y), ("—", "—", "—")),
 ]
 
@@ -46,7 +46,7 @@ def main():
     from bench.leaderboard import boot
     ref = {b: per_file("m5e_m5l_bal_s0", b) for b in PUB}
     out = ["# What each arm trains and what reaches the backbone (appendix)", "", __doc__.split("\n\n")[0], "",
-           "| arm | backbone trained | global term trained | local term trained | centring¹ | division¹ | head gradient reaches backbone | "
+           "| arm | backbone trained | global term trained | local term trained | centering¹ | division¹ | head gradient reaches backbone | "
            "backbone alone Δ ADBench | Δ OddBench | Δ OvRBench | final ADBench | final OddBench | final OvRBench |",
            "|---|:-:|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|"]
     for lab, e, f, tr, ob in ROWS:
@@ -81,7 +81,7 @@ def paper():
     """Compact appendix table: means only, bold = paired bootstrap 95% excludes 0; four benches incl. DensBench."""
     from bench.leaderboard import boot
     ref = {b: per_file("m5e_m5l_bal_s0", b) for b in ALL}
-    out = ["| arm | trains | centring¹ | division¹ | gradient reaches backbone | Δ AD | Δ Odd | Δ OvR | Δ Dens | AD | Odd | OvR | Dens |",
+    out = ["| arm | trains | centering¹ | division¹ | gradient reaches backbone | Δ AD | Δ Odd | Δ OvR | Δ Dens | AD | Odd | OvR | Dens |",
            "|---|---|:-:|:-:|:-:|--:|--:|--:|--:|--:|--:|--:|--:|"]
     for lab, e, f, tr, ob in ROWS:
         if lab == "Own loss":

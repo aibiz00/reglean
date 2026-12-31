@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "runs" / "exp" / "m5r"
 RUNS = ("m5l_bal_s0", "m5c_gonly_s0", "m5m_noscale_s0", "m5m_nocenter_s0", "m5m_centeronly_s0", "m5_joint_s0", "m5m_split_s0")
-RAW = ("m5m_nocenter_s0",)                          # global logit not centred: clamp proxy applies
+RAW = ("m5m_nocenter_s0",)                          # global logit not centered: clamp proxy applies
 V11 = ROOT / "checkpoints" / "reglean_encoder"
 
 

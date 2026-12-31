@@ -1,5 +1,5 @@
 """How much the share of local outliers in the five public priors (generator_types.py: 10.3%) depends on the two choices of the LOF rule
-(Appendix D.2): the neighbour count k in {5, 10, 20} and the quantile q in {0.95, 0.99, 0.999} of the held-out normals, nine settings.
+(Appendix D.2): the neighbor count k in {5, 10, 20} and the quantile q in {0.95, 0.99, 0.999} of the held-out normals, nine settings.
 Same tables as generator_types.py (24 for each prior, seeds 90,000,000 + 1000 n + i) and same rule: global = mean kNN distance to
 the 1,000 training normals above the quantile of 500 held-out normals; local = not global and LOF (novelty, k) above its quantile;
 neither = the rest. The reference set is the same in all settings. CPU, no model; needs third_party/outformer.

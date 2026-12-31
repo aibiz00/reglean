@@ -1,4 +1,4 @@
-"""AUROC of our encoder alone after continuing it on its own loss (m5_alone) or on the shared loss with the neighbour head (m5_joint, rv1_iv);
+"""AUROC of our encoder alone after continuing it on its own loss (m5_alone) or on the shared loss with the neighbor head (m5_joint, rv1_iv);
 Section 5.3 and Table 14. The head is switched off (net.evid = False) and the encoder is scored as reglean-encoder is (infer.score, mean over
 members). `report` needs only the stored results; scoring reads runs/reglean/<run>/model.pt.
 

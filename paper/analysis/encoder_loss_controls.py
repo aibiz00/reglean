@@ -1,5 +1,5 @@
 """Controls on our encoder that start from one checkpoint (Table 3b, Appendix D.5). F: encoder frozen; J: shared loss on the calibrated
-combination; S: encoder on its own loss, head on detached scores; N: shared loss without centring and scaling. Per file: AUROC averaged over
+combination; S: encoder on its own loss, head on detached scores; N: shared loss without centering and scaling. Per file: AUROC averaged over
 bench seeds 0-2 (files present in both arms), paired bootstrap 95% over files. A comparison is printed only when both arms have all three
 public benchmarks; DensBench is shown, not used in a criterion.
 
@@ -34,9 +34,9 @@ RULES = [
     ("N backbone − +balanced ≥ −0.01 (no loss)", E("m5x_nocenter_s0"), E("m5l_bal_s0"), lambda lo, hi: lo >= -0.01),
     ("N backbone − +balanced < −0.01 (lower)", E("m5x_nocenter_s0"), E("m5l_bal_s0"), lambda lo, hi: hi < -0.01),
     ("N backbone − J backbone (extra)", E("m5x_nocenter_s0"), E("m5_joint_s0"), None),
-    ("centring-only − +balanced ≥ −0.01 (centring alone)", E("m5m_centeronly_s0"), E("m5l_bal_s0"), lambda lo, hi: lo >= -0.01),
-    ("centring-only − +balanced < −0.01 (not alone)", E("m5m_centeronly_s0"), E("m5l_bal_s0"), lambda lo, hi: hi < -0.01),
-    ("centring-only − +calibrated z (extra)", E("m5m_centeronly_s0"), E("m5c_gonly_s0"), None),
+    ("centering-only − +balanced ≥ −0.01 (centering alone)", E("m5m_centeronly_s0"), E("m5l_bal_s0"), lambda lo, hi: lo >= -0.01),
+    ("centering-only − +balanced < −0.01 (not alone)", E("m5m_centeronly_s0"), E("m5l_bal_s0"), lambda lo, hi: hi < -0.01),
+    ("centering-only − +calibrated z (extra)", E("m5m_centeronly_s0"), E("m5c_gonly_s0"), None),
     ("seeds 0-2: F − S > 0 (staged higher)", "joint-m5mfrozen-s{k}", "joint-m5msplit-s{k}", lambda lo, hi: lo > 0),
     ("seeds 0-2: F − S < 0 (split higher)", "joint-m5mfrozen-s{k}", "joint-m5msplit-s{k}", lambda lo, hi: hi < 0),
     ("seeds 0-2: F − N > 0 (staged higher)", "joint-m5mfrozen-s{k}", "joint-m5xnocenter-s{k}", lambda lo, hi: lo > 0),

@@ -14,7 +14,7 @@ Deep methods, default hyperparameters (OutFormer Table 13; the DTE authors' code
   dte-c          DTE categorical (Livernoche et al. 2024): T 400, 7 bins, hidden [256, 512, 256], 400 epochs
   dte-np         DTE non-parametric, k = 5 (single config; dte-np-grid is OutFormer's reported version)
 Every method fits on the train normals only and scores the test rows (larger = more anomalous), on the benchmark's
-standardised features (bench/datasets.py).
+standardized features (bench/datasets.py).
 
 Costs: the deep models train per
 dataset (ICL 2,000 epochs, DDPM / DTE-C 400 epochs), so they are the slow part of a full run.

@@ -5,7 +5,7 @@ Per table: one member (all columns, a context of 512 random train rows, rng 0); 
 net.return_g) and the encoder score s. Targets: log LOF (k = 10, train normals, novelty) and, for reference, the log mean
 10-NN distance to the train normals. Within-table probe: test rows split in half (stratified by label, seed 0), ridge
 g -> target fitted on one half (alpha by 3-fold CV), Spearman rho on the other half. Compared with rho(s, target) on the
-same half and with the same probe on a random 64-d projection of the standardised input z (control).
+same half and with the same probe on a random 64-d projection of the standardized input z (control).
 
     CUDA_VISIBLE_DEVICES= PYTHONPATH=. python paper/analysis/probe_row_token.py run [i/n] [ckpt]  -> runs/exp/ax/probe_<i>of<n>.csv
         (ckpt: another encoder, e.g. runs/reglean/jxa_p10_s0 for prior_share.py; -> runs/exp/ax/<name>/probe_<i>of<n>.csv)

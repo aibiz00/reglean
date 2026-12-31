@@ -1,7 +1,7 @@
 """Do statistics of the normal rows predict which evidence is better on a table (Section 4.3, Appendix A.2)?
 
 201 public datasets: OddBench and OvRBench 30 for each tertile of ReGlean's AUROC, ADBench 7. 14 statistics of the training normals of
-bench seed 0 (at most 2,000 rows, standardised), fitted on half A and measured on half B:
+bench seed 0 (at most 2,000 rows, standardized), fitted on half A and measured on half B:
   lin_r2, knn_r2 (_max)  mean (maximum) over columns of the R^2 of predicting a column from the others, ridge and 10-NN regression
   corr, eig1, dim90      mean |r|; share of the first principal component; components for 90% of the variance / P
   nclust                 clusters of a Gaussian mixture chosen by BIC (1-8, on at most 10 principal components)
@@ -10,7 +10,7 @@ bench seed 0 (at most 2,000 rows, standardised), fitted on half A and measured o
   log_n, log_p           number of rows and of columns
 Differences they are compared with (AUROC, mean over the stored bench seeds of each file):
   local - distance       (encoder + LOF) - (encoder + kNN), the two untrained unions
-  neighbour - encoder    neighbour score alone - encoder alone
+  neighbor - encoder    neighbor score alone - encoder alone
 
     PYTHONPATH=. python paper/analysis/normal_row_statistics.py run      -> runs/exp/normal_stats/features.csv (CPU, needs the benchmarks)
     PYTHONPATH=. python paper/analysis/normal_row_statistics.py report   -> paper/analysis/reports/normal_row_statistics.md
@@ -105,7 +105,7 @@ def report():
     F = pd.read_csv(CSV)
     R = load([ROOT / "results", ROOT / "runs" / "bench"])
     alone = {b: per_file(R, b, "reglean-localonly") for b in F.bench.unique()}
-    D = {"local - distance": F.lof - F.knn, "neighbour - encoder": np.array([alone[b][f] for b, f in zip(F.bench, F.file)]) - F.enc}
+    D = {"local - distance": F.lof - F.knn, "neighbor - encoder": np.array([alone[b][f] for b, f in zip(F.bench, F.file)]) - F.enc}
     rho = pd.DataFrame({t: {c: spearmanr(F[c], v)[0] for c in STATS} for t, v in D.items()})
 
     def ci(x, y):

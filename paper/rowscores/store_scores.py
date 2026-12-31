@@ -13,7 +13,7 @@ The packed files are part of this repository, so the tables and figures need nei
 Arrays of a dataset (suffix t: test rows against all training rows; c: test rows against the reference rows of the calibration;
 r: held-out training rows against those reference rows):
     y label, dup test row identical to a training row, type 0 normal / 1 global / 2 local / 3 neither / -1 not typed
-    s, sr encoder score; ld_* mean of log d; lr_* mean of log(d / kappa); l_* output of the released neighbour head"""
+    s, sr encoder score; ld_* mean of log d; lr_* mean of log(d / kappa); l_* output of the released neighbor head"""
 import argparse
 import math
 import time

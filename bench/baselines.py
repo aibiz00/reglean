@@ -54,8 +54,8 @@ class IForest(GenericScorer):
 
 
 class KDE(GenericScorer):
-    """Gaussian kernel density, bandwidth 1.0 = pyod.models.kde.KDE() defaults, on the standardised reference
-    (an outlier score that uses no nearest-neighbour statistic)"""
+    """Gaussian kernel density, bandwidth 1.0 = pyod.models.kde.KDE() defaults, on the standardized reference
+    (an outlier score that uses no nearest-neighbor statistic)"""
     def fit_z(self, Z, seed):
         from sklearn.neighbors import KernelDensity
         self.f = KernelDensity(kernel="gaussian", bandwidth=1.0).fit(Z)
@@ -74,7 +74,7 @@ class LOF(GenericScorer):
 
 
 class ECOD(GenericScorer):
-    """ECOD (Li et al., 2022), pyod.models.ecod.ECOD() defaults, on the standardised reference"""
+    """ECOD (Li et al., 2022), pyod.models.ecod.ECOD() defaults, on the standardized reference"""
     def fit_z(self, Z, seed):
         from pyod.models.ecod import ECOD as _E
         self.f = _E().fit(Z)
@@ -84,7 +84,7 @@ class ECOD(GenericScorer):
 
 
 class COPOD(GenericScorer):
-    """COPOD (Li et al., 2020), pyod.models.copod.COPOD() defaults, on the standardised reference"""
+    """COPOD (Li et al., 2020), pyod.models.copod.COPOD() defaults, on the standardized reference"""
     def fit_z(self, Z, seed):
         from pyod.models.copod import COPOD as _C
         self.f = _C().fit(Z)

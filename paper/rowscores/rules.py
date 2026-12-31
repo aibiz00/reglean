@@ -33,13 +33,13 @@ softplus = lambda x: np.logaddexp(0, x)
 
 
 def calibrate(x, held):
-    """standardise by the median and the median absolute deviation of the held-out normal rows"""
+    """standardize by the median and the median absolute deviation of the held-out normal rows"""
     x, held = x.astype(np.float64), held.astype(np.float64); m = np.median(held)
     return (x - m) / (1.4826 * np.median(np.abs(held - m)) + 1e-6)
 
 
 def calibrated(d, ref="t"):
-    """z_g encoder, z_l learned neighbour head, z_d mean log d, z_r mean log(d / kappa); ref: t or c (see store_scores.py)"""
+    """z_g encoder, z_l learned neighbor head, z_d mean log d, z_r mean log(d / kappa); ref: t or c (see store_scores.py)"""
     return (calibrate(d["s"], d["sr"]), calibrate(d[f"l_{ref}"], d["l_r"]),
             calibrate(d[f"ld_{ref}"], d["ld_r"]), calibrate(d[f"lr_{ref}"], d["lr_r"]))
 
@@ -56,7 +56,7 @@ def coefficients():
 
 
 def all_rules(d, ab, fitted, ref="t"):
-    """score of every test row under every rule. z_f = (z_d + z_r) / 2 is the fixed neighbour term, z_l the learned one."""
+    """score of every test row under every rule. z_f = (z_d + z_r) / 2 is the fixed neighbor term, z_l the learned one."""
     if not len(d["sr"]):
         return {}
     from scipy.stats import rankdata

@@ -44,7 +44,7 @@ def main(bb):
             sign[s].append(1 if lo > 0 else -1 if hi < 0 else 0)
             row += f" {m:+.3f} [{lo:+.3f}, {hi:+.3f}] |"
         out.append(row)
-    out += ["", "Judgement (>= 2 of 3 benches, same sign, interval excludes 0):", ""]
+    out += ["", "Judgment (>= 2 of 3 benches, same sign, interval excludes 0):", ""]
     for s, _, _ in STEPS:
         v = sign[s]
         verdict = "drop" if v.count(-1) >= 2 else "gain" if v.count(1) >= 2 else "no effect"

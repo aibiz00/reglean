@@ -23,7 +23,7 @@ and `paper/analysis/reports/` (A); figures to `paper/figures/out/`.
 | 1 outlier types, LOF and KDE typing | ● `analysis/table1_types.py` (types and scores: `analysis/typed_auroc.py`) | A `table1_types.md` |
 | 2 main comparison, 14 methods | ● `tables/table2_main.py` | T `table2_main.md` |
 | 3 how the evidence enters; 14 same start | ● `tables/table3_training.py`; the retraining: `scripts/retrain_backbones.sh` | T `table3_training.md` |
-| 4 neighbour term and fusion; 11, 12, 13 | ● `rowscores/report.py` | R |
+| 4 neighbor term and fusion; 11, 12, 13 | ● `rowscores/report.py` | R |
 | 5 list of generators | `checkpoints/reglean_stage2/{probe,allocation}.json` | |
 | 6 published values | ● `analysis/published_values_table.py --main` | A |
 | 7 breadth of the lead | ● `tables/table7_robust.py` | T `table7_robust.md` |
@@ -38,13 +38,13 @@ and `paper/analysis/reports/` (A); figures to `paper/figures/out/`.
 |---|---|---|
 | 3, 4.1 | share of local outliers in the public priors and in all stage-1 generators | `analysis/generator_types.py`, with `--density` for the three density generators (CPU, under a minute, needs `third_party/outformer`; A `generator_types.md`, `generator_types_density.md`) |
 | 3, 5.6 | recall at 5% false positives | ● `rowscores/low_false_positives.py` |
-| 3 | neighbour score alone; neighbours from the encoder's own contexts | ● `analysis/neighbour_score_alone.py`; `tables/table8_alternatives.py` (last line of its report) |
+| 3 | neighbor score alone; neighbors from the encoder's own contexts | ● `analysis/neighbor_score_alone.py`; `tables/table8_alternatives.py` (last line of its report) |
 | 4.3, A.2 | can probes or statistics of the normal rows choose the evidence? | ● `analysis/evidence_choice_probes.py report`, `analysis/normal_row_statistics.py report` |
 | 4.4, B.3, D.3 | hand-chosen mixture, number of stage-2 tables, training seeds, head without local generators | ● `analysis/stage2_settings.py` |
 | 5.2 | against detectors trained on each dataset | ● `tables/table2_main.py` (last lines of its report) |
 | 5.3, D.5 | what the shared loss does to each backbone | ● `tables/table3_training.py`, `analysis/{encoder_loss_controls,encoder_loss_ladder,backbone_loss_ladder,encoder_controls_table,encoder_alone_after_joint,encoder_distance_moved}.py` |
 | 5.3 | our encoder: prior enrichment, joint, frozen; other shares | ● `analysis/encoder_training_strategies.py`, `analysis/prior_share.py` |
-| 5.4, D.4 | the factorial of neighbour terms and fusions | ● `rowscores/evaluate_rules.py`, then `rowscores/report.py` |
+| 5.4, D.4 | the factorial of neighbor terms and fusions | ● `rowscores/evaluate_rules.py`, then `rowscores/report.py` |
 | D.4 | split by the share of local outliers, LOF and KDE typing | ● `rowscores/local_share_typings.py` (`rowscores/local_share_typings.md`) |
 | 5.5 | head on 11 other detectors, refitted head, head alone | ● `analysis/head_on_detectors.py paper`, `analysis/refitted_head.py`, `analysis/head_vs_reglean.py`, `tables/head_alone.py` |
 | 5.6 | training rows, irrelevant columns | ● `analysis/training_rows.py report`, `analysis/irrelevant_columns.py report` |
@@ -76,7 +76,7 @@ scores on every dataset are. No table or figure needs these weights, only scorin
 
 ## Notes on single rows
 
-- Table 8, neighbour statistics in the encoder's contexts: the head is fitted again on statistics computed within 512-row contexts
+- Table 8, neighbor statistics in the encoder's contexts: the head is fitted again on statistics computed within 512-row contexts
   (`runs/reglean/reglean_ctx512`). It is not the released head run on fewer rows, which would mix the effect of the smaller
   reference set with a head fitted to other statistics.
 - Table 15 (`runs/bench/timing_rerun/`) was measured with no other computation on the GPU and one setting for every method:

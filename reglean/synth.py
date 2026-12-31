@@ -1,10 +1,10 @@
 """Synthetic variable-parameter chips with known structure.
 
-Every parameter j has a latent standardised value u_j (chip-level) and raw value x_j = loc_j + scale_j * u_j
+Every parameter j has a latent standardized value u_j (chip-level) and raw value x_j = loc_j + scale_j * u_j
 (units and scales differ per parameter, as in real test programs). Structures:
   group    correlated group of 2-20 parameters on one latent factor:  u = a f + e eps, corr 0.8-0.98
   chain    (A, B, C): A = f1, B = (f1 + f2)/sqrt2, C = f2. corr(A,B) = corr(B,C) = 0.7, corr(A,C) = 0:
-           C is predictable only from B and A together (B - A), A is never a top context neighbour of C
+           C is predictable only from B and A together (B - A), A is never a top context neighbor of C
   mode     blocks of 10 parameters with an offset per chip mode m in {0,1,2} (equipment / lot state)
   single   independent parameter with shape normal / heavy tail (t3) / bimodal / discrete code (3-5 values)
 20% of the parameters are new (never in training). A test program is a subset (default P = 1000, 20% new).
@@ -82,7 +82,7 @@ def make_world(seed=0, P=1250, new_frac=0.2, group_share=0.45, n_chain=40, mode_
 
 
 def latent(W: World, n, rng, mode=None):
-    """-> u (n, P) latent standardised values, mode (n,)."""
+    """-> u (n, P) latent standardized values, mode (n,)."""
     mode = rng.integers(0, 3, n) if mode is None else mode
     u = np.empty((n, W.P))
     F = rng.normal(size=(n, W.n_group))

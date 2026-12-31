@@ -54,7 +54,7 @@ def main():
             ix = base.index.intersection(v.index)
             cellv.append(fmt_boot(boot(v[ix] - base[ix])))
         out.append(f"| {k} | " + " | ".join(cellv) + " |")
-    # (3) cell localisation
+    # (3) cell localization
     C = cells()
     out += ["", "## Changed cell ranked first (share of injected rows, mean over hosts)", "",
             "| kind | hosts | chance (1/P) | encoder cell head | encoder NLL | abs-z | ridge residual |", "|---|---|---|---|---|---|---|"]
@@ -62,7 +62,7 @@ def main():
         d = C[C.kind == k]
         out.append(f"| {k} | {len(d)} | " + (" | ".join(f"{d[c].mean():.3f}" for c in ("chance", "reglean-cell", "reglean-nll", "abs-z", "lin-resid"))
                                              if len(d) else " | ".join("–" * 5)) + " |")
-    # (4) cell localisation with parts switched off
+    # (4) cell localization with parts switched off
     out += ["", "## Encoder part switched off: change in cell-head top-1 (off − no part off) [95%]", "",
             "| kind | " + " | ".join(OFF) + " |", "|---|" + "---|" * len(OFF)]
     for k in KINDS:

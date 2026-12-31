@@ -1,4 +1,4 @@
-"""Table 3 (how should neighbour evidence enter a pretrained detector?), Table 14 and the controls of Appendix D.5.
+"""Table 3 (how should neighbor evidence enter a pretrained detector?), Table 14 and the controls of Appendix D.5.
 
     PYTHONPATH=. python paper/tables/table3_training.py      -> paper/tables/reports/table3_training.md
 
@@ -7,9 +7,9 @@ Names of the stored runs (runs/bench/<benchmark>/<name>.csv; suffixes _s1, _s2 o
        union; iii_r frozen attachment
   bb_*, bo_* continued from the converged backbone:  iii_ws frozen / iv_wsh joint (stage-1 and stage-2 tables); iii_w frozen / iv_w joint
        (stage-2 tables only); and the backbone alone after continuing it on: iv_wo its own loss; iv_wl the same loss balanced over classes;
-       iv_wg the calibrated encoder term alone; iv_ws the shared loss; iv_wn the calibrated term without centring and scaling (seed 0)
+       iv_wg the calibrated encoder term alone; iv_ws the shared loss; iv_wn the calibrated term without centering and scaling (seed 0)
   our encoder from scratch:  jxa_s0 prior enrichment; joint-jx joint training; reglean-encoder+lf10dr untrained union (bench seed 0)
-  our encoder continued:  joint-m5mfrozen frozen; joint-m5joint shared loss; joint-m5xnocenter shared loss without centring and scaling;
+  our encoder continued:  joint-m5mfrozen frozen; joint-m5joint shared loss; joint-m5xnocenter shared loss without centering and scaling;
        joint-m5msplit own loss with the head on detached scores; joint-rv1iii frozen / joint-rv1iv, joint-rv1ivb joint at 3e-4, 3e-5;
        m5e_* the encoder alone after continuing it: m5_alone own loss, m5_joint shared loss, m5l_bal, m5c_gonly as iv_wl, iv_wg"""
 import pandas as pd
@@ -49,7 +49,7 @@ if __name__ == "__main__":
 
     F, S, N = (runs(seeds(f"joint-m5{k}-s{{}}")) for k in ("mfrozen", "msplit", "xnocenter")); F0, J0 = runs(["joint-m5mfrozen-s0"]), runs(["joint-m5joint-s0"])
     L += ["", "## Table 3b: controls on our encoder from one checkpoint, change against freezing it", "", HEAD]
-    for t, x, y in (("shared loss on the calibrated combination", J0, F0), ("shared loss without centring and scaling", N, F), ("own loss, head on detached scores", S, F)):
+    for t, x, y in (("shared loss on the calibrated combination", J0, F0), ("shared loss without centering and scaling", N, F), ("own loss, head on detached scores", S, F)):
         L += [line(t, x, y), line(f"{t}, AUPRC", x, y, "auprc")]
 
     L += ["", "## Table 14: same start, tables and steps", "", HEAD]
@@ -69,5 +69,5 @@ if __name__ == "__main__":
         arm = {k: runs(three(f"{tag}_iv_w{k}")) for k in "olgs"}
         for t, x, y in steps:
             L.append(line(f"{n}: {t}", arm[x], B[n]["alone"] if y is None else arm[y]))
-    L.append(line("OutFormer-L4: calibrated term without centring and scaling - balanced (seed 0)", runs(["bo_iv_wn"]), runs(["bo_iv_wl"])))
+    L.append(line("OutFormer-L4: calibrated term without centering and scaling - balanced (seed 0)", runs(["bo_iv_wn"]), runs(["bo_iv_wl"])))
     write("table3_training", L)

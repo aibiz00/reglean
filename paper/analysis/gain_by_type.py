@@ -139,7 +139,7 @@ def main():
                    f"{partial_ci(mk, y, x)} | {rho_ci(d.ml.values, y)} | {rho_ci(d.mi.values, y)} |")
     out += ["", "The ADBench row is per dataset (57); per file (121) its local-share ρ is +0.283.",
             "", "Reading: both margins and the gain share the −encoder term, so encoder noise alone produces a positive ρ; the "
-            "IForest column bounds that artefact. The local share is computed with kNN distance and LOF (LOF typing), "
+            "IForest column bounds that artifact. The local share is computed with kNN distance and LOF (LOF typing), "
             "so it is not independent of the margins; the KDE column uses a typing with no kNN distance or LOF in the rule.", ""]
 
     out += ["## 3. Gain restricted to outliers of each type", "",

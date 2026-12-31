@@ -6,7 +6,7 @@ lr 5e-4, wd 2e-5, embed 128, hidden 64, K 80, views none/std/minmax/quan, mixed 
 builds is captured and cached per training seed in runs/ofatad/seed<s>/model.pt. Bench seed s uses the net of seed s.
 Inference: the authors' evaluation block with our split: reference = Xtr (train normals), queries = Xte. The four view
 scalers and the per-view QuantileTransformer of top-K distances are fit on Xtr only, as in their code. Our split is already
-standardised, so their "none" view sees standardised features (= their std view).
+standardized, so their "none" view sees standardized features (= their std view).
 Files whose rows come from a source table are not scored (EXCLUDE, found by row-content checks).
 faiss is needed (their knn_faiss raises without it): pfn env has faiss-cpu 1.8.0 (their default use_gpu_knn=False = CPU kNN).
     PYTHONPATH=. external/envs/pfn/bin/python -m bench.run --method ofa-tad --bench adbench

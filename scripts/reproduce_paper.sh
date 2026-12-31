@@ -27,7 +27,7 @@ paper/analysis/table1_types.py
 paper/analysis/head_on_detectors.py paper
 paper/analysis/refitted_head.py
 paper/analysis/head_vs_reglean.py
-paper/analysis/neighbour_score_alone.py
+paper/analysis/neighbor_score_alone.py
 paper/analysis/gain_by_type.py
 paper/analysis/local_share_cut.py
 paper/analysis/types_public.py summary

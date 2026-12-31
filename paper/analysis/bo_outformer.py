@@ -1,7 +1,7 @@
 """Retraining of a 4-layer OutFormer (OutFormer-L4), one of the three backbones of the training comparison (Section 5.3,
 Appendix D.5: Table 3a, Table 14, Figure 1b). Conditions, stored result names (bo_<cond>[_s1|_s2].csv), training loop, losses and
 evaluation are those of bb_fomo.py; only the model, its priors and its schedule differ. One more condition:
-  iv_wn  as iv_wg without centring and scaling of the backbone's score (training seed 0 only)
+  iv_wn  as iv_wg without centering and scaling of the backbone's score (training seed 0 only)
 
     bash scripts/retrain_backbones.sh bo 0                                  # every step of one training seed, in order
     $PFN paper/analysis/bo_outformer.py train --cond i --steps 193500 --out runs/bo/i

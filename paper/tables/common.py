@@ -11,12 +11,12 @@ BENCHES = {"adbench": "ADBench", "oddbench": "OddBench", "ovrbench": "OvRBench"}
 RUN, RESULT = "runs/bench/{b}/{f}.csv", "results/{b}/{f}.csv"
 
 # the 14 ranked methods of Table 2 (default setting, bench seeds 0-2) and the two parts of ReGlean
-TABLE2 = {"ReGlean": RESULT.replace("{f}", "reglean"), "Encoder alone": RESULT.replace("{f}", "reglean-encoder"), "Neighbour score alone": RUN.replace("{f}", "reglean-localonly"),
+TABLE2 = {"ReGlean": RESULT.replace("{f}", "reglean"), "Encoder alone": RESULT.replace("{f}", "reglean-encoder"), "Neighbor score alone": RUN.replace("{f}", "reglean-localonly"),
           "TACTIC": RESULT.replace("{f}", "tactic"), "OutFormer": RUN.replace("{f}", "outformer"), "FoMo-0D": RUN.replace("{f}", "fomo0d"),
           "DTE-NP": RUN.replace("{f}", "dte-np@t1b"), "kNN": RESULT.replace("{f}", "knn"), "LOF": RESULT.replace("{f}", "lof"), "KDE": RUN.replace("{f}", "kde@t1b"),
           "IForest": RESULT.replace("{f}", "iforest"), "ECOD": RUN.replace("{f}", "ecod"), "COPOD": RUN.replace("{f}", "copod"),
           "DTE-C": RUN.replace("{f}", "dte-c@t1b"), "DeepSVDD": RUN.replace("{f}", "deepsvdd@t1b"), "GOAD": RUN.replace("{f}", "goad@t1b")}
-PARTS = ("Encoder alone", "Neighbour score alone")
+PARTS = ("Encoder alone", "Neighbor score alone")
 
 
 def datasets(pattern, seeds=None):

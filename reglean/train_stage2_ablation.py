@@ -8,11 +8,11 @@ same data: is the stage-2 data (4/9 stage-1-type + 5/9 weak-cue density tables, 
       then       python -m reglean.train_stage2 head --out <out>   (the released head code, unchanged)
       crossval   both heads on the validation tables of both dumps (mean per-table AUROC, by family)
 multi-stage: does a third (fourth, ...) local stage on top of stage 2 add anything?
-      altfeats   local features of an existing dump with another context seed and/or another neighbour count k
+      altfeats   local features of an existing dump with another context seed and/or another neighbor count k
                  (tables regenerated exactly as the dump made them; --check: k=10, seed 0 must equal the stored F)
       stage      fit one more local stage (monotone head + its own a, b) with everything before it frozen:
                  S = softplus(a_g z_g + b_g) + softplus(a_l z_l + b_l) [first stage-2 head] + sum of earlier extra stages
-                 + softplus(a z + b) [new]. Same split and optimiser as train_stage2.head.
+                 + softplus(a z + b) [new]. Same split and optimizer as train_stage2.head.
     PYTHONPATH=. python -m reglean.train_stage2_ablation dump_v11 --out runs/reglean/samedata --shard 0/3
     PYTHONPATH=. python -m reglean.train_stage2_ablation altfeats --kind poc --src <train_stage2 dump folder> --k 10 --seed 1
     PYTHONPATH=. python -m reglean.train_stage2_ablation stage --prev "" --feats runs/reglean/feats/k10_s1 --out runs/reglean/stage3_s1
@@ -70,7 +70,7 @@ def make_table(i, kind):
 
 
 def feats_k(A, B, rng, k=10, ens=8, ctx=512):
-    """train_stage2.feats with the neighbour count k passed to the chip graph (k = 10 gives train_stage2.feats); ctx = context
+    """train_stage2.feats with the neighbor count k passed to the chip graph (k = 10 gives train_stage2.feats); ctx = context
     rows per draw (all training rows up to 20,000, one draw)."""
     out = 0
     for _ in range(ens):
@@ -146,7 +146,7 @@ def altfeats(kind, src, out, k, seed, shard, check):
 
 
 class StageHead(nn.Module):
-    """one extra local stage: the monotone head of train_stage2.Head with k neighbour ranks and its own (a, b)."""
+    """one extra local stage: the monotone head of train_stage2.Head with k neighbor ranks and its own (a, b)."""
     def __init__(self, k):
         super().__init__()
         self.w1, self.b1 = nn.Parameter(torch.randn(16, 2) * 0.5 - 1), nn.Parameter(torch.zeros(16))

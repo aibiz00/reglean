@@ -45,7 +45,7 @@ def main():
             if b != "densbench":
                 sign[lab].append(-1 if hi < 0 else (1 if lo > 0 else 0))
         out.append(f"| {b} | {len(M)} ({','.join(map(str, seeds))}) | " + " / ".join(f"{M[a].mean():.3f}" for a in ARMS) + " | " + " | ".join(cells) + " |")
-    out += ["", "Judgement (public 3; DensBench shown only):", ""]
+    out += ["", "Judgment (public 3; DensBench shown only):", ""]
     for lab, s in sign.items():
         v = "drop" if s.count(-1) >= 2 else ("rise" if s.count(1) >= 2 else "no effect")
         out.append(f"- {lab}: {v} ({s})")

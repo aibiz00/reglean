@@ -2,7 +2,7 @@
 both typings. table1_types.py turns the stored results into the table.
 
 KDE typing (uses neither the kNN distance score nor LOF): reference = the training rows of the bench seed-0 split (at most
-20,000), standardised on themselves; Gaussian KDE with Scott's bandwidth n^(-1/(d+4)); log p(x) for every test row.
+20,000), standardized on themselves; Gaussian KDE with Scott's bandwidth n^(-1/(d+4)); log p(x) for every test row.
   global   log p(x) below the 1% quantile of the test normals' log p
   local    not global, and log p(x) - mean log p of its 10 nearest reference rows below the 1% quantile of the test normals' value
   neither  the rest

@@ -124,7 +124,7 @@ def scorer(method, bench=None):
         _LAST_NET[0] = net
         return lambda Xtr, Xte, s: score(net, pmax, Xtr, Xte, np.random.default_rng(s)).mean(0)
     if bench == "adbench" and method in ("lof", "iforest"):                  # released ADBench LOF / IForest: PyOD defaults on
-        from pyod.models.iforest import IForest                              # the standardised train rows, as the ADBench paper
+        from pyod.models.iforest import IForest                              # the standardized train rows, as the ADBench paper
         from pyod.models.lof import LOF
         mk = {"lof": lambda s: LOF(), "iforest": lambda s: IForest(random_state=s)}[method]
         return lambda Xtr, Xte, s: mk(s).fit(Xtr).decision_function(Xte)

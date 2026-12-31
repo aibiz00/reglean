@@ -1,5 +1,5 @@
 """Fit the six coefficients of the three-term noisy-OR (Table 11, "noisy-OR, fitted") on synthetic stage-2 tables, and a
-74-parameter head with its four coefficients on the same tables for comparison. Loss, split, optimiser and schedule are those of
+74-parameter head with its four coefficients on the same tables for comparison. Loss, split, optimizer and schedule are those of
 reglean.train_stage2.head. Runs on a CPU.
 
     PYTHONPATH=. python paper/rowscores/fit_fusion.py tables --shard 0/4     (270 tables in runs/rowscores/stage2; one process for each shard)

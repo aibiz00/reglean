@@ -9,9 +9,9 @@ and seed. `bench/run.py` writes this format. Seeds change the split on ADBench a
 |---|---|
 | `<m>@t1b`, `<m>+h10f` | detector alone, and with the frozen head, from the same run |
 | `<m>+h10f-rf` | with a head refitted to that detector |
-| `reglean-localonly` | neighbour score alone |
+| `reglean-localonly` | neighbor score alone |
 | `reglean-s1`, `reglean-s2` | ReGlean with the head from training seed 1 and 2 |
-| `reglean-ctx512` | ReGlean with a head fitted again and run on neighbours from 512-row contexts (8, averaged); not the released head |
+| `reglean-ctx512` | ReGlean with a head fitted again and run on neighbors from 512-row contexts (8, averaged); not the released head |
 | `reglean-handmix`, `reglean-nolocal`, `lc-sw_n<tables>_s0` | head from a hand-chosen mixture; without the local generators; from other numbers of stage-2 tables |
 | `reglean-encoder-no{rel,pop,chip,hist}` | encoder with the relation, population or row axis, or the history features, switched off at inference |
 | `ab-ab_*` | stage-2 variants of Figure 5 (labels: `paper/analysis/stage2_ablations.py`) |
@@ -23,8 +23,8 @@ and seed. `bench/run.py` writes this format. Seeds change the split on ADBench a
 | `.._i`, `.._ii_x`, `.._iv_x`, `.._v_u`, `.._iii_r` | backbone alone; prior enrichment; joint training; untrained union; frozen attachment |
 | `.._iii_ws`, `.._iv_wsh` | continued from the converged backbone on stage-1 and stage-2 tables: frozen attachment, joint training |
 | `.._iii_w`, `.._iv_w` | the same with stage-2 tables only |
-| `.._iv_wo`, `.._iv_wl`, `.._iv_wg`, `.._iv_ws`, `.._iv_wn` | backbone scored alone after continuing it on its own loss; with class balance; on the calibrated term alone; on the shared loss; on the term without centring and scaling |
-| `joint-m5{mfrozen,joint,msplit,xnocenter}-s*` | our encoder from one checkpoint: frozen; shared loss; detached scores; shared loss without centring and scaling |
+| `.._iv_wo`, `.._iv_wl`, `.._iv_wg`, `.._iv_ws`, `.._iv_wn` | backbone scored alone after continuing it on its own loss; with class balance; on the calibrated term alone; on the shared loss; on the term without centering and scaling |
+| `joint-m5{mfrozen,joint,msplit,xnocenter}-s*` | our encoder from one checkpoint: frozen; shared loss; detached scores; shared loss without centering and scaling |
 | `joint-rv1{iii,iv,ivb}-s*` | our encoder, same start: frozen; joint; joint with a class-balanced loss |
 | `m5e_*` | our encoder scored alone after one of these runs |
 
@@ -44,7 +44,7 @@ Scores of every test row on the 1,386 public datasets with at most 64 columns (`
 |---|---|---|
 | `fr3b`, `types_kde` | type of every test outlier (`codes.npz`) and AUROC by type: LOF typing, KDE typing | `typed_auroc.py`, `table1_types.py` |
 | `types_public`, `types_backbone`, `hc1` | outlier counts of each type and scores of the union | `types_public.py`, `gain_by_type.py` |
-| `c0`, `a3` | encoder and neighbour score on OddBench, probes of the normal rows | `evidence_choice_probes.py` |
+| `c0`, `a3` | encoder and neighbor score on OddBench, probes of the normal rows | `evidence_choice_probes.py` |
 | `coltype` | share of discrete columns; column representations and labels of the probe | `coltype_checks.py` |
 | `normal_stats` | 14 statistics of the normal rows of 201 datasets | `normal_row_statistics.py` |
 | `ax` | linear probes on the row token | `probe_row_token.py`, `prior_share.py` |

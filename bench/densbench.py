@@ -8,11 +8,11 @@ Kinds (5). None is a training source of ReGlean's encoder (it trains on dens_mix
   grad      one density gradient: t ~ U(0, 1) sets axis 0 (4t) and noise sd 0.05 + 0.95t; anomalies t ~ U(0, 0.15)
             with 5x the noise (sparse for the dense end, ordinary for the wide end). Randomly rotated
   between   OutFormer gmm (2-5 clusters); anomaly = l x_a + (1 - l) x_b of normals from two clusters, l ~ U(0.3, 0.7),
-            outside every cluster (chi2_P 95%). P in (8, 16) only: at P = 4 the histogram detector reaches 0.82: above that the average sits closer to its neighbours
+            outside every cluster (chi2_P 95%). P in (8, 16) only: at P = 4 the histogram detector reaches 0.82: above that the average sits closer to its neighbors
             than normals do
   manifold  normals on a random smooth 2-D surface in P dims (2-16-P tanh map, unit sd) + noise 0.05; anomaly = surface
             point + a random offset of length 4 x 0.05 x sqrt(P), kept when its nearest normal is farther than the
-            normals' own 99% nearest-neighbour distance
+            normals' own 99% nearest-neighbor distance
   checker   every column U(0, 1); the columns form random pairs, each pair a 4 x 4 checkerboard: normals in the even
             squares of every pair, anomalies in the odd squares of every pair. Every column's marginal is exactly uniform
             for both (a single pair was tried first: kNN AUROC 0.5 at P >= 8, the signal drowned in the other columns)

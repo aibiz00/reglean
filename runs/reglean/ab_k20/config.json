@@ -8,7 +8,7 @@
   "k": 20
  },
  "base": "checkpoints/reglean_encoder",
- "tables": "stage-2 tables with statistics of 20 neighbours",
+ "tables": "stage-2 tables with statistics of 20 neighbors",
  "head_seed": 0,
  "epochs": 30,
  "steps": 1710,

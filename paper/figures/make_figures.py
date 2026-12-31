@@ -31,8 +31,8 @@ FONT = "Linux Biolinum O" if any(f.name == "Linux Biolinum O" for f in fm.fontMa
 plt.rcParams.update({"font.family": FONT, "font.size": 8, "pdf.fonttype": 42, "axes.linewidth": 0.6, "hatch.linewidth": .9,
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
                      "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False})
-BLUE, GREEN, ORANGE = "#1f6fd1", "#0a9a76", "#ee6a24"        # encoder, neighbour score, both
-LORANGE, GREY, LGREY, INK, MUTED = "#f7b48f", "#8d939b", "#c9cdd2", "#1a1a1a", "#5c5c5c"
+BLUE, GREEN, ORANGE = "#1f6fd1", "#0a9a76", "#ee6a24"        # encoder, neighbor score, both
+LORANGE, GRAY, LGRAY, INK, MUTED = "#f7b48f", "#8d939b", "#c9cdd2", "#1a1a1a", "#5c5c5c"
 
 
 def save(fig, name):
@@ -65,21 +65,21 @@ def figure1():
     ax.add_patch(Rectangle((TG, y0), x1 - TG, TL - y0, color=BLUE, alpha=.10, lw=0))
     ax.add_patch(Rectangle((x0, TL), TG - x0, y1 - TL, color=GREEN, alpha=.12, lw=0))
     ax.add_patch(Rectangle((TG, TL), x1 - TG, y1 - TL, color=ORANGE, alpha=.12, lw=0))
-    ax.scatter(G[~an], L[~an], s=2.2, c=LGREY, lw=0, rasterized=True, zorder=2)
+    ax.scatter(G[~an], L[~an], s=2.2, c=LGRAY, lw=0, rasterized=True, zorder=2)
     for m, c, mk in ((an & (g > tg) & (l <= tl), BLUE, "s"), (an & (l > tl) & (g <= tg), GREEN, "D"),
                      (an & (g > tg) & (l > tl), ORANGE, "o"), (an & (g <= tg) & (l <= tl), INK, "x")):
         ax.scatter(G[m], L[m], s=9 if mk != "x" else 7, c=c, marker=mk, lw=0.7 if mk == "x" else 0, zorder=3)
     ax.axvline(TG, color=INK, lw=.6, ls=(0, (3, 2))); ax.axhline(TL, color=INK, lw=.6, ls=(0, (3, 2)))
-    ax.text(x0 + .06, y1 - .06, "only neighbours", fontsize=7.2, va="top", color="#067257", fontweight="bold")
+    ax.text(x0 + .06, y1 - .06, "only neighbors", fontsize=7.2, va="top", color="#067257", fontweight="bold")
     ax.text(x1 - .05, y1 - .06, "both", fontsize=7.2, va="top", ha="right", color="#b8460c", fontweight="bold")
     ax.text(x1 - .05, y0 + .08, "only\nencoder", fontsize=7.2, va="bottom", ha="right", color="#1654a3", fontweight="bold", linespacing=.95)
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_xticks([]); ax.set_yticks([])
-    ax.set_xlabel("encoder score →", labelpad=2); ax.set_ylabel("neighbour score →", labelpad=2)
+    ax.set_xlabel("encoder score →", labelpad=2); ax.set_ylabel("neighbor score →", labelpad=2)
     # below: all datasets, recall at the same false-positive rate (low_false_positives.py)
     Q = 100 * pd.read_csv(STORE / "low_false_positives.csv").mean(numeric_only=True)
     fig.text(.22 / W, .80 / H, "outliers caught at 5% false positives", fontsize=7.6, va="center", color=INK, fontweight="bold")
     ax = box(0.22, 0.20, 1.78, 0.53); ax.axis("off")
-    for y0, lab, a, b, c in ((2, "encoder", Q.shared, Q.only_encoder, BLUE), (1, "neighbours", Q.shared, Q.only_neighbour, GREEN), (0, "sum of both scores", 0, Q.recall_sum, ORANGE)):
+    for y0, lab, a, b, c in ((2, "encoder", Q.shared, Q.only_encoder, BLUE), (1, "neighbors", Q.shared, Q.only_neighbor, GREEN), (0, "sum of both scores", 0, Q.recall_sum, ORANGE)):
         ax.barh(y0, a, color="#dfe2e6", height=.8, lw=0); ax.barh(y0, b, left=a, color=c, height=.8, lw=0)
         ax.text(1, y0 - .04, lab, fontsize=7.4, va="center", color=INK if a else "white", fontweight="normal" if a else "bold")
         ax.text(a + b + .8, y0 - .04, f"{a + b:.0f}%", fontsize=7.8, va="center", fontweight="bold")
@@ -90,7 +90,7 @@ def figure1():
     # (b) how the evidence enters
     head(2.28, "b", "Separate scores beat added\ntraining data and a shared loss")
     ax = box(2.66, 0.36, 1.94, 1.36); T = training_changes()
-    C, HT = (LGREY, GREY, LORANGE, ORANGE), ("", "....", "/////", "")
+    C, HT = (LGRAY, GRAY, LORANGE, ORANGE), ("", "....", "/////", "")
     for i, v in enumerate(T.values()):
         for k, (mu, lo, hi) in enumerate(v):
             x = i + (k - 1.5) * .215 + (.02 if k > 1 else -.02)
@@ -108,19 +108,19 @@ def figure1():
     for i, (det, r) in enumerate(P.iterrows()):
         own = det == "Our encoder"
         ax.plot([r.alone, r["head"]], [i, i], lw=1.6, color=LORANGE, zorder=1)
-        ax.scatter(r.alone, i, s=17, c=BLUE if own else GREY, lw=0, zorder=3)
+        ax.scatter(r.alone, i, s=17, c=BLUE if own else GRAY, lw=0, zorder=3)
         ax.scatter(r["head"], i, s=55 if own else 17, c=ORANGE, marker="*" if own else "o", lw=0, zorder=4)
         ax.text(r["head"] + (.012 if own else .009), i, f"{r['head'] - r.alone:+.3f}".replace("0.", "."), fontsize=7, va="center", fontweight="bold" if own else "normal")
     ax.set_yticks(range(len(P)), P.index); ax.tick_params(axis="y", length=0, pad=2); ax.get_yticklabels()[list(P.index).index("Our encoder")].set_fontweight("bold")
     ax.set_xlim(.60, .835); ax.set_ylim(-.6, 11.6); ax.set_xticks([.6, .65, .7, .75, .8], [".60", ".65", ".70", ".75", ".80"]); ax.set_xlabel("mean AUROC", labelpad=2)
-    for y, c, t in ((10.0, GREY, "alone"), (9.0, ORANGE, "with the head")):
+    for y, c, t in ((10.0, GRAY, "alone"), (9.0, ORANGE, "with the head")):
         ax.scatter(.612, y, s=17, c=c, lw=0); ax.text(.621, y, t, fontsize=7.4, va="center")
     ax.scatter(.612, 8.0, s=50, c=ORANGE, marker="*", lw=0); ax.text(.621, 8.0, f"ReGlean, {P.loc['Our encoder', 'head']:.3f}".replace("0.", "."), fontsize=7.4, va="center")
     save(fig, "figure1_overview")
 
 
 def figure4():
-    """Learned minus fixed neighbour term at the same untrained fusion rule. Upper rows: simultaneous 95% intervals over the 42 contrasts
+    """Learned minus fixed neighbor term at the same untrained fusion rule. Upper rows: simultaneous 95% intervals over the 42 contrasts
     of paper/rowscores/report.py (critical value 3.17); lower rows: the sum on two groups of datasets, bootstrap 95% intervals."""
     D = pd.read_csv(STORE / "rules.csv.gz"); D = D[D.scope == "all"]
     P = {c: D.pivot_table(index=["bench", "unit"], columns="rule", values=c) for c in ("auroc", "p1")}
@@ -144,7 +144,7 @@ def figure4():
 
 def figure5():
     T = json.loads((HERE / "ablation_contamination.json").read_text())["ablation"]
-    groups = (("Neighbour input", ("no density ratio", "no distance", "5 neighbours", "20 neighbours")), ("Head", ("not monotone", "uniform neighbour weights")),
+    groups = (("Neighbor input", ("no density ratio", "no distance", "5 neighbors", "20 neighbors")), ("Head", ("not monotone", "uniform neighbor weights")),
               ("Calibration", ("no calibration", "mean and SD")), ("Fusion", ("max", "linear")))
     W, H = 7.0, 2.45; fig = plt.figure(figsize=(W, H)); starts, y = [], 0
     for _, rows in groups:
@@ -169,7 +169,7 @@ def figure6():
     fig = plt.figure(figsize=(3.33, 2.0)); ax = fig.add_axes([.72 / 3.33, .37 / 2, 2.48 / 3.33, 1.6 / 2])
     ax.axvspan(best, best + cd, color=ORANGE, alpha=.16, lw=0); ax.text(7.15, 12.45, "shaded: within the critical\ndifference of ReGlean", fontsize=7.2, va="center", color=MUTED)
     for i, (m, r) in enumerate(rk.items()):
-        c = ORANGE if m == "ReGlean" else BLUE if m in ("TACTIC", "OutFormer", "FoMo-0D") else GREY
+        c = ORANGE if m == "ReGlean" else BLUE if m in ("TACTIC", "OutFormer", "FoMo-0D") else GRAY
         ax.plot([4, r], [i, i], color=c, lw=1.4, alpha=.45); ax.scatter(r, i, s=17, c=c, lw=0, zorder=3); ax.text(r + (.3 if i == 12 else .18), i, f"{r:.2f}", fontsize=7, va="center")
     ax.set_yticks(range(k), rk.index, fontsize=7.4); ax.get_yticklabels()[-1].set_fontweight("bold"); ax.tick_params(axis="y", length=0, pad=2)
     ax.set_xlim(4, 11.2); ax.set_ylim(-.6, k - .3); ax.set_xticks([4, 6, 8, 10]); ax.set_xlabel("average rank of AUROC (lower is better)", labelpad=2)
@@ -178,8 +178,8 @@ def figure6():
 
 def figure7():
     D = json.loads((HERE / "ablation_contamination.json").read_text())["contamination"]; x = D.pop("share of outliers in the context (%)")
-    style = {"ReGlean": (ORANGE, "-", "o", -.013), "encoder": (BLUE, "-", "s", .014), "neighbour score": (GREEN, "-", "D", -.009),
-             "kNN": (INK, (0, (3, 1.5)), "^", .0005), "LOF": (GREY, (0, (3, 1.5)), "v", .008)}
+    style = {"ReGlean": (ORANGE, "-", "o", -.013), "encoder": (BLUE, "-", "s", .014), "neighbor score": (GREEN, "-", "D", -.009),
+             "kNN": (INK, (0, (3, 1.5)), "^", .0005), "LOF": (GRAY, (0, (3, 1.5)), "v", .008)}
     fig = plt.figure(figsize=(3.33, 1.75)); ax = fig.add_axes([.42 / 3.33, .39 / 1.75, 2.06 / 3.33, 1.31 / 1.75])
     for lab, v in D.items():
         c, ls, mk, dy = style[lab]; own = lab == "ReGlean"

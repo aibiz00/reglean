@@ -32,7 +32,7 @@ Settings follow OutFormer, Appendix E.2, Tables 12–13.
 | | FoMo-0D | `fomo0d` | context ≤ 4,999 rows, quantile transform; input fixed at 100 columns | pfn venv, GPU |
 | | TabPFN-OD | `tabpfn-od` | a TabPFN v2 regressor predicts each column from the others; mean absolute error; context ≤ 5,000 | tabpfn-cu126 venv, GPU |
 | shallow | kNN | `knn-grid` | mean over k ∈ {5, 10, 20, 50, 100} | main venv, CPU |
-| | LOF | `lof-grid` | mean over neighbours ∈ {10, 20, 50, 100} | main venv, CPU |
+| | LOF | `lof-grid` | mean over neighbors ∈ {10, 20, 50, 100} | main venv, CPU |
 | | IForest | `iforest-grid` | mean over trees ∈ {50, 100, 200} × samples ∈ {64, 128, 256} | main venv, CPU |
 | | DTE-NP | `dte-np-grid` | mean over k ∈ {5, 10, 20, 50, 100} | main venv, CPU |
 | deep, trained on each dataset | DeepSVDD | `deepsvdd` | 50 epochs, batch 128 | main venv, GPU |

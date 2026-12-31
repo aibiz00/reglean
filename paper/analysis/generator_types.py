@@ -7,7 +7,7 @@ are local; Section 4.1: 11% of all stage-1 outliers). Criteria fixed before runn
     neither the rest (not separable by density: structural / relational)
   insufficient: local or global below 20 % of the anomaly rows of the 5 OutFormer priors together
 Tables as in the curriculum probe (P log-uniform 4-64, synth_mode / synth_twohop 32-64; 1,500 normals + 100 anomalies,
-standardised on the first 1,000 normals), 24 per generator, seeds 90,000,000 + 1000 n + i. CPU, no model.
+standardized on the first 1,000 normals), 24 per generator, seeds 90,000,000 + 1000 n + i. CPU, no model.
 
 PYTHONPATH=. python paper/analysis/generator_types.py   (writes paper/analysis/reports/generator_types.md)
 --density types the three stage-1 density generators instead, seeds n = 8-10

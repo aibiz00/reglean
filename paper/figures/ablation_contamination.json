@@ -45,7 +45,7 @@
     0.004
    ]
   },
-  "5 neighbours": {
+  "5 neighbors": {
    "ADBench": [
     -0.002,
     -0.003,
@@ -67,7 +67,7 @@
     -0.0
    ]
   },
-  "20 neighbours": {
+  "20 neighbors": {
    "ADBench": [
     -0.0,
     -0.002,
@@ -111,7 +111,7 @@
     0.005
    ]
   },
-  "uniform neighbour weights": {
+  "uniform neighbor weights": {
    "ADBench": [
     -0.001,
     -0.003,
@@ -244,7 +244,7 @@
    0.68,
    0.654
   ],
-  "neighbour score": [
+  "neighbor score": [
    0.771,
    0.653,
    0.627,

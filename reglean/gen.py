@@ -9,7 +9,7 @@ Cause-cell masks:
                                (a row qualifies as anomalous when any cell moved by more than TOL sd)
   prob_copula                  counterfactual: the same latent draw before its uniforms were pushed; the pushed columns
                                (latent change > 1e-3; the cdf -> icdf round trip leaves ~1e-7 on the others)
-  dep_copula                   cells whose standardised conditional residual under the true latent precision exceeds 3
+  dep_copula                   cells whose standardized conditional residual under the true latent precision exceeds 3
   gmm                          inflated dimensions whose deviation from the nearest component exceeds the chi2_1 95%
                                quantile (else the largest one)
   synth_group / _mode / _twohop   the columns synth.inject reports
@@ -17,7 +17,7 @@ Density sources (DENSITY_SOURCES, added to training with train.py --extra). dens
 chip is rare, so there are no cause cells (chip label only). They differ from the held-out density suite (density.py):
   dens_mix     OutFormer gmm normals; anomaly = cells of two normals from different components, crossed at a random
                30-70% of the cells, kept when outside every component (min squared Mahalanobis > chi2_P 95%)
-  dens_local   2-4 isotropic clusters, scales log-uniform in [0.05, 1], centres N(0, 4^2); anomaly = the tightest centre
+  dens_local   2-4 isotropic clusters, scales log-uniform in [0.05, 1], centers N(0, 4^2); anomaly = the tightest center
                + a random direction of length U(3, 6) x scale x sqrt(P), kept when outside every cluster's chi2_P 95%
   dens_rel     Gaussian / Student-t mixture with anisotropic, rotated, tight-subspace components; anomaly = a proposal
                (own tail, a few dimensions moved by conditional sd, padded box) kept when its true density is below
@@ -145,7 +145,7 @@ def _gmm(P, n_in, n_an, s):
 
 
 def _gmm_class(P, n_in, n_an, s):
-    """POP_ROUTING_PLAN 7: anomalies labelled by origin, not density. k normal clusters (low-rank + diagonal covariance); the
+    """POP_ROUTING_PLAN 7: anomalies labeled by origin, not density. k normal clusters (low-rank + diagonal covariance); the
     anomalies come from one extra cluster whose mean is a normal cluster's mean shifted by 0.5~2 (raw units) on a random
     30~100% of the columns, with its own covariance, so many sit where normals are dense. table() then applies the strong
     skewed marginal map (gen.AUGZ_P), the condition under which the layer-0 population axis hurt (syn_class.py: 50% of tables)."""
@@ -167,7 +167,7 @@ def _gmm_class(P, n_in, n_an, s):
 def patchwork(Xc, n, rng, bmin=2, bmax=8):
     """POP_ROUTING 9: n anomalies stitched from context normals. Columns ordered by average-linkage clustering of 1 - |corr|
     and cut into contiguous blocks of 2~8; each block of an anomaly is copied from a different random context row. Every local
-    pattern (a column with its correlated neighbours) exists in the context; the combination across blocks is new."""
+    pattern (a column with its correlated neighbors) exists in the context; the combination across blocks is new."""
     from scipy.cluster.hierarchy import leaves_list, linkage
     from scipy.spatial.distance import squareform
     P = Xc.shape[1]
@@ -239,7 +239,7 @@ def _dens(kind, P, n_in, n_an, s):
 
 
 def _dens_rel(P, n_in, n_an, s):
-    """relative-density mixture labelled by the true density. 1-5 components, Gaussian or Student-t
+    """relative-density mixture labeled by the true density. 1-5 components, Gaussian or Student-t
     (nu 3-10), scales log-uniform over a 20x range, per-dimension anisotropy, at probability 0.3 a tight subspace, axes
     rotated at probability 0.5. Proposals: a component's own tail (whitened radius past its chi2_P 99.9-99.999%),
     a few dimensions moved by 2-6 conditional sd (those are the cause cells), or a uniform draw from the padded box.
@@ -462,12 +462,12 @@ def _dens_suite(kind, P, n_in, n_an, s):
 
 
 def _dens_weak(kind, P, n_in, n_an, s):
-    """wgrad: latent t ~ U(0, 1); centre = random 3-harmonic curve scaled so that (curve extent) / (largest noise norm) ~ r;
+    """wgrad: latent t ~ U(0, 1); center = random 3-harmonic curve scaled so that (curve extent) / (largest noise norm) ~ r;
     noise sd(t) = exp(linear interpolation of 5 knots in [log 0.05, 0]), not monotone. Anomaly: t where sd(t) is in its
     lowest 30%, noise 3-6x sd(t), capped at the largest sd.
-    wclust: 3-6 Gaussian clusters, sd log-uniform 0.05-1, centres N(0, r^2) per dimension (they overlap at small r);
+    wclust: 3-6 Gaussian clusters, sd log-uniform 0.05-1, centers N(0, r^2) per dimension (they overlap at small r);
     anomaly = a point of one of the tighter clusters redrawn with 3-6x its sd, capped at the widest sd.
-    Every anomalous cell is in range, the chip is sparse only relative to its own neighbourhood: no cause cells."""
+    Every anomalous cell is in range, the chip is sparse only relative to its own neighborhood: no cause cells."""
     rng = np.random.default_rng(s)
     kind, rb = kind.split("_")
     r = float(np.exp(rng.uniform(*np.log({**WEAK_R, **ZB_R}[rb]))))
@@ -515,7 +515,7 @@ def _adb_local(P, n_in, n_an, s):
 def _lof_local(P, n_in, n_an, s):
     """The local outlier of the LOF definition (Breunig et al., SIGMOD 2000, Fig. 1: a dense cluster C2 next to a
     sparse cluster C1; o2, close to C2 but far relative to C2's own density, is a local outlier, though nearer to C2 than
-    C1's points are to each other). K = 2-5 Gaussian clusters, sd log-uniform 0.05-1 (20x range), centres N(0, 1)
+    C1's points are to each other). K = 2-5 Gaussian clusters, sd log-uniform 0.05-1 (20x range), centers N(0, 1)
     per dimension so the clusters overlap column by column (no per-column shortcut); anomaly = a point of one of the
     tighter half of the clusters redrawn with 3-6x its sd, capped at the widest sd. Same construction as the weak-cue
     wclust generator at r = 1 (gen._dens_weak); this one is derived from the LOF

@@ -11,7 +11,7 @@ files. A step counts when its interval excludes 0 with the same sign on at least
 | oddbench | 690 (seeds 0,1,2) | 0.734 / 0.731 / 0.499 / 0.508 | -0.003 [-0.006, -0.000] | -0.232 [-0.247, -0.217] | +0.009 [+0.001, +0.017] |
 | ovrbench | 755 (seeds 0,1,2) | 0.702 / 0.702 / 0.500 / 0.497 | +0.000 [-0.002, +0.003] | -0.202 [-0.215, -0.190] | -0.002 [-0.009, +0.004] |
 
-Judgement (>= 2 of 3 benches, same sign, interval excludes 0):
+Judgment (>= 2 of 3 benches, same sign, interval excludes 0):
 
 - (c) +balanced: no effect ([0, -1, 0])
 - (b) +calibrated z: drop ([-1, -1, -1])

@@ -71,7 +71,7 @@ def reglean_parts(net, pmax, head, Xtr, Xte, rng, k=10, lam=None):
 def local_feats_trust(A, B, rng, k=10, ctx=20000, lam=0.5):
     """A2: reglean.infer.local_feats (ens = 1) with ZEN's soft cleaning (external/zen/adtabpfn/methods/readout.py
     soft_knn_score): context row j gets w_j = clip(exp(-lam z_j), 1e-3, 1e3), z_j = its leave-one-out mean k-NN distance
-    (kdist = our kn) standardised over the context; neighbours are picked by the raw distance and each neighbour distance
+    (kdist = our kn) standardized over the context; neighbors are picked by the raw distance and each neighbor distance
     becomes d / w_j, i.e. log d and log(d / kn) both gain lam z_j. Same rng use as local_feats."""
     import torch
     import reglean.infer as inf
@@ -95,7 +95,7 @@ def local_feats_trust(A, B, rng, k=10, ctx=20000, lam=0.5):
 
 
 def reglean_sources(net, pmax, head, X0, Xc, Xte, rng, src, k=10):
-    """A1: contamination in one source only (src = enc: encoder context; loc: local neighbours; cal: held-out rows R),
+    """A1: contamination in one source only (src = enc: encoder context; loc: local neighbors; cal: held-out rows R),
     the clean context X0 (same rows, contaminated slots restored) everywhere else. Same R / C indices and rng order as
     reglean_parts, so src covering every source reproduces it."""
     import reglean.infer as inf
@@ -115,7 +115,7 @@ def reglean_sources(net, pmax, head, X0, Xc, Xte, rng, src, k=10):
 
 def trust_z(Xc, head):
     """V1: each context row's local score from the other half of the context (two-fold cross-scoring, own rng so the
-    ReGlean rng order is untouched), standardised by the median / MAD over the context (as the per-table calibration)."""
+    ReGlean rng order is untouched), standardized by the median / MAD over the context (as the per-table calibration)."""
     import reglean.infer as inf
     rng = np.random.default_rng(1)
     loc, n = inf._stage2_local(head), len(Xc)
@@ -140,7 +140,7 @@ def gpu_gate(min_free_gb=16):
 
 TAU = 3.0
 LAM = 0.5          # A2: ZEN's contaminated-regime lambda (external/zen/configs/focus_contaminated.json), not tuned
-# variants evaluated with the ReGlean parts only: name -> (stage-2 head folder, neighbours k); their results are in runs/exp/cr
+# variants evaluated with the ReGlean parts only: name -> (stage-2 head folder, neighbors k); their results are in runs/exp/cr
 # (training: reglean.train_stage2_alloc --contam and paper/analysis/stage2_ablations.py head)
 VARIANTS = {"v2": (ROOT / "runs" / "reglean" / "s2_contaminated", 10),        # stage-2 contamination
             "k20": (ROOT / "runs" / "reglean" / "ab_k20", 20),                      # head with k = 20 (clean tables)
@@ -205,7 +205,7 @@ def run(shard, variant="final"):
                         row[f"{m}_{src}"] = roc_auc_score(yt, v)
                 pd.DataFrame([row]).to_csv(dest, mode="a", header=not dest.exists(), index=False)
                 continue
-            if variant == "trust":                             # A2: ZEN-style trust weights on neighbour distances
+            if variant == "trust":                             # A2: ZEN-style trust weights on neighbor distances
                 for m, v in reglean_parts(net, pmax, head, Xc, Xt, np.random.default_rng(0), lam=LAM).items():
                     row[m] = roc_auc_score(yt, v)
                 pd.DataFrame([row]).to_csv(dest, mode="a", header=not dest.exists(), index=False)
@@ -265,9 +265,9 @@ def report():
     for name, a, b in (("ReGlean − kNN (>0: ReGlean drops less)", "reglean", "knn-grid"), ("ReGlean − LOF", "reglean", "lof-grid"),
                        ("local − global (<0: local drops more)", "local", "global")):
         out.append(f"| {name} | " + " | ".join(ci(drop(a, r) - drop(b, r)) for r in RATES[1:]) + " |")
-    for name, desc in (("v2", "V2: stage-2 head retrained with stage-1 contamination"), ("k20", "k = 20 neighbours (D.4 head, clean tables)"),
-                       ("k20c", "k = 20 neighbours + stage-2 contamination"),
-                       ("trust", f"A2: ZEN-style trust weights on neighbour distances (lambda {LAM})")):
+    for name, desc in (("v2", "V2: stage-2 head retrained with stage-1 contamination"), ("k20", "k = 20 neighbors (D.4 head, clean tables)"),
+                       ("k20c", "k = 20 neighbors + stage-2 contamination"),
+                       ("trust", f"A2: ZEN-style trust weights on neighbor distances (lambda {LAM})")):
         fs_ = sorted(OUT.glob(f"cr_{name}_*of*.csv"))
         if not fs_:
             continue
@@ -286,7 +286,7 @@ def report():
         v = pd.concat([pd.read_csv(p) for p in a1]).set_index(["file", "rate"])
         common = sorted(set(v.index.get_level_values(0)) & set(W.index))
         out += ["", f"## A1: contamination in one source only, {len(common)} datasets (drop from the final configuration at 0%)", "",
-                "enc = encoder context, loc = local neighbours, cal = held-out calibration rows R; all = the final configuration.", "",
+                "enc = encoder context, loc = local neighbors, cal = held-out calibration rows R; all = the final configuration.", "",
                 "| score · source | " + " | ".join(f"{100 * r:.0f}%" for r in RATES[1:]) + " |", "|---|" + "---:|" * (len(RATES) - 1)]
         for m in ("reglean", "global", "local"):
             out.append(f"| {m} · all | " + " | ".join(ci(W[m][r][common] - W[m][0.0][common]) for r in RATES[1:]) + " |")

@@ -9,7 +9,7 @@ probe:  does the encoder represent the column type? Up to 130 tables per public 
       stat(stats) + ds(mean value embedding)), its value-embedding part alone (ds) and the column mean of the last context
       layer (final). Labels from the train split: type (binary <= 2, discrete 3-20, continuous > 20 distinct values),
       log number of levels (discrete), share of the larger value (binary), log(tick / IQR scale) (discrete; tick = the
-      smallest gap between observed values). Linear probes (logistic / ridge on standardised features), 5-fold CV grouped
+      smallest gap between observed values). Linear probes (logistic / ridge on standardized features), 5-fold CV grouped
       by table; balanced accuracy / R^2. Cosine similarity within vs between types (card).
 grid:   does the card see the grid itself? 60 tables with a continuous column (> 100 distinct values): that column is
       replaced by equal-width bins over its 1-99% range at k = 2, 3, 5, 10, 20 levels (values -> bin midpoints; quantiles
@@ -210,7 +210,7 @@ def probe():
     pick = rng.choice(len(C), min(6000, len(C)), replace=False)
     S, tt = C[pick] @ C[pick].T, t[pick]
     names = ("binary", "discrete", "continuous")
-    out += ["", "## Mean cosine similarity of the centred column card", "", "| | " + " | ".join(names) + " |", "|---|---:|---:|---:|"]
+    out += ["", "## Mean cosine similarity of the centered column card", "", "| | " + " | ".join(names) + " |", "|---|---:|---:|---:|"]
     for a in range(3):
         out.append(f"| {names[a]} | " + " | ".join(f"{S[np.ix_(tt == a, tt == c)].mean():.3f}" for c in range(3)) + " |")
     (REP / "coltype_probe.md").write_text("\n".join(out) + "\n")

@@ -9,7 +9,7 @@ frozen (--base) and never changes its weights. Two steps (the README runs both):
           class-balanced BCE per table)  -> <out>/head.npz, read by reglean.infer.score_stage2
 Re-running this code gives the same head to 7e-7 (2 of the 1,080 tables get an encoder logit up to 0.003 apart), and the same
 benchmark AUROC to 1e-5 except on tables whose normal rows nearly all tie (MAD ~ 0: the 1e-6 floor of score_stage2's
-standardisation magnifies 1e-7 differences; 16 of 2,286 OvRBench rows, up to 0.01). Default output: runs/reglean/stage2, so a
+standardization magnifies 1e-7 differences; 16 of 2,286 OvRBench rows, up to 0.01). Default output: runs/reglean/stage2, so a
 re-run never overwrites the released head.
     python -m reglean.train_stage2 dump --shard 0/6 [--base checkpoints/reglean_encoder] [--out runs/reglean/stage2]   (shards 0-5)
     python -m reglean.train_stage2 head [--out runs/reglean/stage2]
@@ -49,7 +49,7 @@ def feats(A, B, rng, ens=8, k=10):
             zq = inf.f(np.nan_to_num(inf.to_z(B[i:i + 4096], med, sd)))
             fs.append(chip_graph(zq, torch.ones_like(zq, dtype=torch.bool), zc, mc, kdist=kd)[1])
         f = torch.cat(fs)
-        if f.shape[1] < k:                                           # tiny context: repeat the farthest neighbour
+        if f.shape[1] < k:                                           # tiny context: repeat the farthest neighbor
             f = torch.cat([f, f[:, -1:].expand(-1, k - f.shape[1], -1)], 1)
         out = out + f.cpu().numpy() / ens
     return out.astype(np.float16)
@@ -191,7 +191,7 @@ def head(out, seed=0, epochs=30, rowgate=False):
         net.train()
         for k, i in enumerate(rng.permutation(len(tr))):
             loss_fn(net(tr[i]), tr[i]["y"], tr[i]["w"] if rowgate else None).backward()
-            if k % 16 == 15:                                         # one optimiser step per 16 tables
+            if k % 16 == 15:                                         # one optimizer step per 16 tables
                 opt.step(); opt.zero_grad(); steps += 1
         net.eval()
         with torch.no_grad():
